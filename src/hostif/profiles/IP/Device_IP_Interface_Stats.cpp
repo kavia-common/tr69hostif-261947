@@ -250,7 +250,7 @@ int hostIf_IPInterfaceStats::getSysClassNetStatistic (const char* statistic, uns
 {
     int ret = NOK;
     char filename[BUFF_LENGTH_64];
-    sprintf (filename, "/sys/class/net/%s/statistics/%s", nameOfInterface, statistic);
+    snprintf (filename,BUFF_LENGTH_64, "/sys/class/net/%s/statistics/%s", nameOfInterface, statistic);
 
     FILE* fp = fopen (filename, "r");
     if (fp == NULL)

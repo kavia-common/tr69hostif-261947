@@ -133,9 +133,9 @@ hostIf_STBServiceVideoDecoder::hostIf_STBServiceVideoDecoder(int devid)
 {
     dev_id = devid;
 
-    strcpy(backupContentAspectRatio," ");
+    strncpy(backupContentAspectRatio," ", _BUF_LEN_16-1);
     backupStandby = false;
-    strcpy(backupVideoDecoderStatus," ");
+    strncpy(backupVideoDecoderStatus," ", _BUF_LEN_32-1);
 
     bCalledContentAspectRatio = false;
     bCalledStandby = false;

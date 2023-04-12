@@ -305,7 +305,7 @@ void triggerResetScript()
     switch (gResetState) {
     case ColdReset:
         /* Excute Cold Factory Reset script */
-        sprintf(scriptbuff,"%s %s/%s", "sh", SCR_PATH, "coldfactory-reset.sh");
+        snprintf(scriptbuff,100,"%s %s/%s", "sh", SCR_PATH, "coldfactory-reset.sh");
         RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] Executing : %s \n",__FUNCTION__, scriptbuff);
 
         /*System command */
@@ -322,7 +322,7 @@ void triggerResetScript()
 
     case FactoryReset:
         /* Excute Factory Reset script */
-        sprintf(scriptbuff,"%s %s/%s", "sh", SCR_PATH, "factory-reset.sh");
+        snprintf(scriptbuff,100,"%s %s/%s", "sh", SCR_PATH, "factory-reset.sh");
 
         RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] Executing : %s \n",__FUNCTION__, scriptbuff);
 
@@ -339,7 +339,7 @@ void triggerResetScript()
         break;
     case WarehouseReset:
         /* Excute Warehouse Reset script */
-        sprintf(scriptbuff,"%s %s/%s", "sh", SCR_PATH, "warehouse-reset.sh");
+        snprintf(scriptbuff,100,"%s %s/%s", "sh", SCR_PATH, "warehouse-reset.sh");
         RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] Executing : %s \n",__FUNCTION__, scriptbuff);
 
         /*System command */
@@ -354,7 +354,7 @@ void triggerResetScript()
         break;
     case CustomerReset:
         /* Excute Customer Reset script */
-        sprintf(scriptbuff,"%s %s/%s", "sh", SCR_PATH, "customer-reset.sh");
+        snprintf(scriptbuff,100,"%s %s/%s", "sh", SCR_PATH, "customer-reset.sh");
         RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] Executing : %s \n",__FUNCTION__, scriptbuff);
 
         /*System command */

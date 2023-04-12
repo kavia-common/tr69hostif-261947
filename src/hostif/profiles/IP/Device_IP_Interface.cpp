@@ -87,11 +87,11 @@ int hostIf_IPInterface::set_Interface_Reset (unsigned int value)
     {
         char cmd[BUFF_LENGTH] = { 0 };
 
-        sprintf (cmd, "ifdown %s", nameOfInterface);
+        snprintf (cmd,BUFF_LENGTH, "ifdown %s", nameOfInterface);
         if (system (cmd) < 0)
             return NOK;
 
-        sprintf (cmd, "ifup %s", nameOfInterface);
+        snprintf (cmd,BUFF_LENGTH, "ifup %s", nameOfInterface);
         if (system (cmd) < 0)
             return NOK;
 
@@ -106,7 +106,7 @@ int hostIf_IPInterface::set_Interface_Mtu (unsigned int value)
     LOG_ENTRY_EXIT;
 
     char cmd[BUFF_LENGTH] = { 0 };
-    sprintf (cmd, "ifconfig %s mtu %d", nameOfInterface, value);
+    snprintf (cmd,BUFF_LENGTH, "ifconfig %s mtu %d", nameOfInterface, value);
     if (system (cmd) < 0)
         return NOK;
 

@@ -1390,7 +1390,7 @@ int hostIf_IPv6Address::get_IPv6Prefix_Prefix(HOSTIF_MsgData_t *stMsgData,int su
     inet_ntop (AF_INET6, &in6_prefix_address, prefix_address, 64);
 
     char prefix[BUFF_LENGTH_64];
-    sprintf (prefix, "%s/%u", prefix_address, prefix_length);
+    snprintf (prefix,BUFF_LENGTH_64, "%s/%u", prefix_address, prefix_length);
     RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF, "[%s]: if=%s, instance=%d, prefix=%s\n",
             __FUNCTION__, nameOfInterface, subInstanceNo, prefix);
 

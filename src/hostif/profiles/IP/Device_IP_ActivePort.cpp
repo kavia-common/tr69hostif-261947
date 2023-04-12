@@ -72,7 +72,7 @@ int hostIf_IPActivePort::getActivePortsFields(unsigned int activePortNo)
     while(fgets(resultBuff, _BUF_LEN, fp) != NULL)
     {
         if(activePortNo == activePortCount) {
-            sscanf(resultBuff,"%s %s %s", local_address, rem_address, state);
+            sscanf(resultBuff,"%15s %15s %2s", local_address, rem_address, state);
             ret = OK;
             break;
         }

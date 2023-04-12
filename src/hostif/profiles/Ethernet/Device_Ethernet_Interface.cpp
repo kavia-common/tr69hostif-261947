@@ -358,7 +358,7 @@ static int get_Device_Ethernet_Interface_Fields(unsigned int ethInterfaceNum,EEt
         }
         if(fgets(resultBuff,1024,fp)!=NULL)
         {
-            sscanf(resultBuff,"%d",&hostIf_EthernetInterface::stEthInterface.upStream );
+            sscanf(resultBuff,"%1d",&hostIf_EthernetInterface::stEthInterface.upStream );
         }
 #ifdef YOCTO_BUILD
         v_secure_pclose(fp);
@@ -393,7 +393,7 @@ static int get_Device_Ethernet_Interface_Fields(unsigned int ethInterfaceNum,EEt
 
         if(fgets(resultBuff,1024,fp)!=NULL)
         {
-            sscanf(resultBuff,"%s",hostIf_EthernetInterface::stEthInterface.mACAddress);
+            sscanf(resultBuff,"%23s",hostIf_EthernetInterface::stEthInterface.mACAddress);
         }
 #ifdef YOCTO_BUILD
         v_secure_pclose(fp);
@@ -426,7 +426,7 @@ static int get_Device_Ethernet_Interface_Fields(unsigned int ethInterfaceNum,EEt
 
         if(fgets(resultBuff,1024,fp)!=NULL)
         {
-            sscanf(resultBuff,"%d",&hostIf_EthernetInterface::stEthInterface.maxBitRate);
+            sscanf(resultBuff,"%10d",&hostIf_EthernetInterface::stEthInterface.maxBitRate);
         }
 #ifdef YOCTO_BUILD
         v_secure_pclose(fp);
@@ -459,7 +459,7 @@ static int get_Device_Ethernet_Interface_Fields(unsigned int ethInterfaceNum,EEt
 
         if(fgets(resultBuff,1024,fp)!=NULL)
         {
-            sscanf(resultBuff,"%s",hostIf_EthernetInterface::stEthInterface.duplexMode);
+            sscanf(resultBuff,"%15s",hostIf_EthernetInterface::stEthInterface.duplexMode);
         }
 #ifdef YOCTO_BUILD
         v_secure_pclose(fp);

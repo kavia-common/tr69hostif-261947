@@ -313,7 +313,7 @@ void replaceWithInstanceNumber(char *paramName, int instanceNumber)
 
     if(!(position = strstr(paramName, INSTANCE_NUMBER_INDICATOR)))
         return;
-    sprintf(number,"%d.",instanceNumber);
+    snprintf(number,10,"%d.",instanceNumber);
 
     //TO DO: paramName size is not predictable, revert to use strcpy
 #if 0

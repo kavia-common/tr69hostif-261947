@@ -425,7 +425,7 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_SoftwareVersion(HOSTIF_MsgData_t * 
                             tmpStr++;
                         }
                         strncat(version, ".", 2);
-                        strncat(version,tmpStr, strlen(tmpStr));
+                        strncat(version,tmpStr, sizeof(version) - strlen(version) -1);
                         isJenkinsbuild = true;
                     }
                     if(versionFlag &&isJenkinsbuild)
@@ -4698,7 +4698,7 @@ void hostIf_DeviceInfo::systemMgmtTimePathMonitorThr()
 
         while (1)
         {
-            ssize_t count = read(inotifyFd, buffer, sizeof(buffer));
+            ssize_t count = read(inotifyFd, buffer, sizeof(buffer)-1);
 
             if (count < 0)
             {
