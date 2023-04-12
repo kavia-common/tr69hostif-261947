@@ -94,10 +94,10 @@ int XRdkCentralT2::handleSetMsg(HOSTIF_MsgData_t *stMsgData)
             if (stMsgData->isLengthyParam && NULL != stMsgData->paramValueLong) {
                 char* paramValueGetVal = NULL;
                 RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF, "[%s:%s] Assigning long value to rbus%s.\n", __FUNCTION__, __FILE__, stMsgData->paramValueLong);
-                setRbusStringParam(T2_REPORT_PROFILE_PARAM, stMsgData->paramValueLong);
+                setRbusStringParam((const char*)T2_REPORT_PROFILE_PARAM, stMsgData->paramValueLong);
 
                 /*Cross check*/
-                if(OK == getRbusStringParam(T2_REPORT_PROFILE_PARAM, &paramValueGetVal)) {
+                if(OK == getRbusStringParam((const char*)T2_REPORT_PROFILE_PARAM, &paramValueGetVal)) {
                     //Check length
                     int iIpLen = strlen (stMsgData->paramValueLong);
                     int iOpLen = strlen (paramValueGetVal);
@@ -111,7 +111,7 @@ int XRdkCentralT2::handleSetMsg(HOSTIF_MsgData_t *stMsgData)
             }
             else {
                 RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF, "[%s:%s] Found parameter value as %s.\n", __FUNCTION__, __FILE__, stMsgData->paramValue);
-                setRbusStringParam(T2_REPORT_PROFILE_PARAM, stMsgData->paramValue);
+                setRbusStringParam((const char*)T2_REPORT_PROFILE_PARAM, stMsgData->paramValue);
             }
         }
         ret = OK ;
@@ -158,7 +158,7 @@ int XRdkCentralT2::handleGetMsg(HOSTIF_MsgData_t *stMsgData)
     {
         RDK_LOG(RDK_LOG_TRACE1,LOG_TR69HOSTIF,"[%s:%s:%d] Pass through function to be called over RBUS for %s\n", __FUNCTION__, __FILE__, __LINE__, stMsgData->paramName);
         stMsgData->isLengthyParam = true;
-        if(OK == getRbusStringParam(T2_REPORT_PROFILE_PARAM, &paramValue)) {
+        if(OK == getRbusStringParam((const char*)T2_REPORT_PROFILE_PARAM, &paramValue)) {
             if (stMsgData->isLengthyParam) {
                 int iParamLen = strlen (paramValue);
                 stMsgData->paramValueLong = (char*) malloc (iParamLen+1);

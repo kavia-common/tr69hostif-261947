@@ -4912,7 +4912,7 @@ int hostIf_DeviceInfo::get_X_RDK_FirmwareName(HOSTIF_MsgData_t * stMsgData)
 int hostIf_DeviceInfo::set_xRDKDownloadManager_InstallPackage(HOSTIF_MsgData_t * stMsgData)
 {
     int ret = NOK;
-    char *rdm_comm = "/etc/rdm/rdmBundleMgr.sh";
+    const char *rdm_comm = "/etc/rdm/rdmBundleMgr.sh";
     char *install_cmd = NULL;
   
     RDK_LOG(RDK_LOG_TRACE1, LOG_TR69HOSTIF, "[%s] Entering..\n", __FUNCTION__ );

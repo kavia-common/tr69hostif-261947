@@ -50,8 +50,8 @@
 
 void init_rbus_dml_provider();
 
-int setRbusStringParam(char *paramName, char* paramValue);
-int getRbusStringParam(char *paramName, char** paramValue);
+int setRbusStringParam(const char *paramName, char* paramValue);
+int getRbusStringParam(const char *paramName, char** paramValue);
 
 #endif /* HOSTIF_RBUS_DML_PROVIDER_H_ */
 

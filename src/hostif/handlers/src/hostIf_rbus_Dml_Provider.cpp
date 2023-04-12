@@ -544,7 +544,7 @@ void init_rbus_dml_provider()
 }
 
 
-int setRbusStringParam(char *rbusParamName, char* rbusParamValue) {
+int setRbusStringParam(const char *rbusParamName, char* rbusParamValue) {
 
     rbusValue_t value;
     rbusSetOptions_t opts = {true, 0};
@@ -568,7 +568,7 @@ int setRbusStringParam(char *rbusParamName, char* rbusParamValue) {
 
 }
 
-int getRbusStringParam(char *rbusParamName, char **rbusParamValue) {
+int getRbusStringParam(const char *rbusParamName, char **rbusParamValue) {
 
     rbusValue_t paramValue_t;
     rbusValueType_t rbusValueType ;
