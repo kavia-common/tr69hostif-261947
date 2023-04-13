@@ -22,7 +22,7 @@ DefaultDependencies=false
 OnFailure=path-fail-notifier@%n.service
 
 [Path]
-PathExists=/tmp/route_available
+PathChanged=/tmp/route_available
 Unit=parodus.service
 
 [Install]

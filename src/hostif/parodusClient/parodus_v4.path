@@ -22,7 +22,7 @@ DefaultDependencies=false
 OnFailure=path-fail-notifier@%n.service
 
 [Path]
-PathExists=/tmp/addressaquired_ipv4
+PathChanged=/tmp/addressaquired_ipv4
 Unit=parodus.service
 
 [Install]
