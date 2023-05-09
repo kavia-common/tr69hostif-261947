@@ -163,6 +163,15 @@ int getnotifyparamList(char ***notifyParamList,int *ptrnotifyListSize)
     int ch_count = 0;
     FILE *fp = NULL;
     errno_t rc = -1;
+  
+    if(ptrnotifyListSize == NULL){
+        RDK_LOG (RDK_LOG_ERROR, LOG_PARODUS_IF, "[%s] ptrnotifyListSize is Null\n", __FUNCTION__);
+        return -1;
+    }
+    if(notifyParamList == NULL){
+        RDK_LOG (RDK_LOG_ERROR, LOG_PARODUS_IF, "[%s] notifyParamList is Null\n", __FUNCTION__);
+        return -1;
+    }
 
     // Read file notification Configuration file
     if(NULL == webpaNotifyConfigFile)
@@ -187,6 +196,11 @@ int getnotifyparamList(char ***notifyParamList,int *ptrnotifyListSize)
     }
     fseek(fp, 0, SEEK_SET);
     notifycfg_file_content = (char *) malloc(sizeof(char) * (ch_count + 1));
+    if(notifycfg_file_content == NULL){
+        RDK_LOG (RDK_LOG_ERROR, LOG_PARODUS_IF, "[%s] notifycfg_file_content is Null\n", __FUNCTION__);
+        fclose(fp);
+        return -1;
+    }
     fread(notifycfg_file_content, 1, ch_count,fp);
     notifycfg_file_content[ch_count] ='\0';
     fclose(fp);   //CID:18630 - NEGATIVE RETURNS

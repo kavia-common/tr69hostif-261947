@@ -404,7 +404,7 @@ static WDMP_STATUS validateAgainstDataModel(REQ_TYPE reqType, char* paramName, c
             RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"Parameter is readOnly\n");
             ret = WDMP_ERR_NOT_WRITABLE;
         }
-        else if (getWdmpDataType(dmParam.dataType) != *dataType)
+        else if (dmParam.dataType == NULL || getWdmpDataType(dmParam.dataType) != *dataType)
         {
             RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"Datatype doesn't match\n");
             ret = WDMP_ERR_INVALID_PARAMETER_TYPE;

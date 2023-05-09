@@ -617,7 +617,6 @@ int hostIf_EthernetInterfaceStats::get_Device_Ethernet_Interface_Stats_UnicastPa
  */
 int hostIf_EthernetInterfaceStats::get_Device_Ethernet_Interface_Stats_DiscardPacketsSent(HOSTIF_MsgData_t *stMsgData,bool *pChanged)
 {
-    bCalledDiscardPacketsSent;
     read_Device_Ethernet_Interface_Stats_Fields(dev_id,eDiscardPacketsSent);
     if(bCalledUnicastPacketsSent && pChanged && (backupUnicastPacketsSent != stEthInterfaceStats.discardPacketsSent))
     {
@@ -806,7 +805,6 @@ int hostIf_EthernetInterfaceStats::get_Device_Ethernet_Interface_Stats_Broadcast
  */
 int hostIf_EthernetInterfaceStats::get_Device_Ethernet_Interface_Stats_UnknownProtoPacketsReceived(HOSTIF_MsgData_t *stMsgData,bool *pChanged)
 {
-    bCalledUnknownProtoPacketsReceived;
     read_Device_Ethernet_Interface_Stats_Fields(dev_id,eUnknownProtoPacketsReceived);
     if(bCalledMulticastPacketsSent && pChanged && (backupMulticastPacketsSent != stEthInterfaceStats.unknownProtoPacketsReceived))
     {

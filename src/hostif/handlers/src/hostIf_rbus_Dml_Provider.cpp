@@ -313,7 +313,9 @@ rbusError_t TR_Dml_SetHandler(rbusHandle_t handle, rbusProperty_t inProperty, rb
                     memset(&param,0,sizeof(HOSTIF_MsgData_t));
                     param.reqType = HOSTIF_SET;
                     strncpy (param.paramName, rbusPropName, TR69HOSTIFMGR_MAX_PARAM_LEN - 1);
-                    convert2hostIfDataType(dmParam.dataType, &(param.paramtype));
+                    if(dmParam.dataType != NULL){
+                    	convert2hostIfDataType(dmParam.dataType, &(param.paramtype));
+                    }
                     param.bsUpdate = getBSUpdateEnum(dmParam.bsUpdate);
                     param.requestor = HOSTIF_SRC_WEBPA;
 
