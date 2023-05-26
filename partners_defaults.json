@@ -200,7 +200,7 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi"
-   },
+    },
     "sky-uk" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
        "Device.Time.NTPServer2" : "devicetime2.sky.com",
@@ -241,7 +241,8 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi"
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ThreadPrioConfig.Enable" : "true"
    },
    "sky-uk-dev" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
@@ -283,7 +284,8 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi"
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ThreadPrioConfig.Enable" : "true"
    },
     "sky-deu" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
