@@ -201,7 +201,12 @@ int getnotifyparamList(char ***notifyParamList,int *ptrnotifyListSize)
         fclose(fp);
         return -1;
     }
-    fread(notifycfg_file_content, 1, ch_count,fp);
+    int readRet = fread(notifycfg_file_content, 1, ch_count,fp);
+    if(readRet < 0){
+        RDK_LOG(RDK_LOG_ERROR,LOG_PARODUS_IF,"[%s] Failed read from %s.\n", __FUNCTION__, webpaNotifyConfigFile);
+        fclose(fp);
+        return -1;
+    }
     notifycfg_file_content[ch_count] ='\0';
     fclose(fp);   //CID:18630 - NEGATIVE RETURNS
   

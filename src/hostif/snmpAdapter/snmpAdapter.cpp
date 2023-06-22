@@ -346,13 +346,13 @@ int hostIf_snmpAdapter::set_ValueToSNMPAdapter(HOSTIF_MsgData_t *stMsgData)
                 case hostIf_IntegerType:
                     if (value.compare(interface_STB) == 0)
                     {
-                        CMD(cmd, BUFF_LENGTH_256, "snmpset -v 2c -c %s %s %s i %d",
+                        CMD(cmd, BUFF_LENGTH_256, "snmpset -v 2c -c %s %s %s i %s",
                         SNMP_COMMUNITY, SNMP_AGENT_STB_IP_ADDRESS,
                         it->second[0].first.c_str(),
                         stMsgData->paramValue);
                     }
                    else{
-                        CMD(cmd, BUFF_LENGTH_256, "snmpset -v 2c -c %s %s %s i %d",
+                        CMD(cmd, BUFF_LENGTH_256, "snmpset -v 2c -c %s %s %s i %s",
                         SNMP_COMMUNITY, SNMP_AGENT_CM_IP_ADDRESS,
                         it->second[0].first.c_str(),
                         stMsgData->paramValue);
@@ -362,14 +362,14 @@ int hostIf_snmpAdapter::set_ValueToSNMPAdapter(HOSTIF_MsgData_t *stMsgData)
                 case hostIf_UnsignedIntType:
                     if (value.compare(interface_STB) == 0)
                     {
-                        CMD(cmd, BUFF_LENGTH_256, "snmpset -v 2c -c %s %s %s u %d",
+                        CMD(cmd, BUFF_LENGTH_256, "snmpset -v 2c -c %s %s %s u %s",
                         SNMP_COMMUNITY,
                         SNMP_AGENT_STB_IP_ADDRESS,
                         it->second[0].first.c_str(),
                         stMsgData->paramValue);
                     }
                    else{
-                        CMD(cmd, BUFF_LENGTH_256, "snmpset -v 2c -c %s %s %s u %d",
+                        CMD(cmd, BUFF_LENGTH_256, "snmpset -v 2c -c %s %s %s u %s",
                         SNMP_COMMUNITY,
                         SNMP_AGENT_CM_IP_ADDRESS,
                         it->second[0].first.c_str(),

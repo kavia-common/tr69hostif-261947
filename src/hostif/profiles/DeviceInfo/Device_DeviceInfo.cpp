@@ -349,18 +349,9 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_SerialNumber(HOSTIF_MsgData_t * stM
         IARM_Bus_SYSMgr_GetSystemStates_Param_t param;
         if(IARM_RESULT_SUCCESS == IARM_Bus_Call(IARM_BUS_SYSMGR_NAME, IARM_BUS_SYSMGR_API_GetSystemStates, &param, sizeof(param)))
         {
-            if (param.stb_serial_no.payload != NULL)
-            {
-                snprintf(stMsgData->paramValue, _BUF_LEN_16, "%s", param.stb_serial_no.payload);
-                RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] SerialNumber : \"%s\".\n",__FUNCTION__, param.stb_serial_no.payload );
-                ret = OK;
-            }
-            else
-            {
-                RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] Null for SerialNumber from \"%s\".\n",__FUNCTION__,IARM_BUS_SYSMGR_NAME);
-                stMsgData->faultCode = fcInvalidParameterValue;
-                ret = NOK;
-            }
+            snprintf(stMsgData->paramValue, _BUF_LEN_16, "%s", param.stb_serial_no.payload);
+            RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] SerialNumber : \"%s\".\n",__FUNCTION__, param.stb_serial_no.payload );
+            ret = OK;
         }
         else {
             RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] The parameter \"%s\" is failed to get from \"%s\".\n",__FUNCTION__, stMsgData->paramName, IARM_BUS_SYSMGR_NAME);
@@ -1814,7 +1805,6 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_MemoryStatus_Free (HOSTIF_MsgData_t
 int hostIf_DeviceInfo::get_Device_DeviceInfo_X_RDKCENTRAL_COM_BootStatus (HOSTIF_MsgData_t * stMsgData, bool *pChanged)
 {
 
-    int mocaStatus = NOK;
     bool check_AcsConnStatus = false;
     bool check_XreConnStatus = false;
     char statusStr[TR69HOSTIFMGR_MAX_PARAM_LEN] = {'\0'};
@@ -1830,16 +1820,17 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_X_RDKCENTRAL_COM_BootStatus (HOSTIF
      **/
 
 #ifdef USE_MoCA_PROFILE
+    int mocaStatus = NOK;
     MoCAInterface *mIf = MoCAInterface::getInstance(0);
     mocaStatus = mIf->check_MoCABootStatus(statusStr);
-#else
-    check_AcsConnStatus = true;
-#endif
 
     if(mocaStatus == OK)
     {
         check_AcsConnStatus = true;
     }
+#else
+    check_AcsConnStatus = true;
+#endif
 
     /**
      * Check for Gateway Connection State
@@ -4359,7 +4350,12 @@ int hostIf_DeviceInfo::get_X_RDKCENTRAL_COM_LastRebootReason(HOSTIF_MsgData_t *s
         RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF," '%s' file not Present.\n", PREVIOUS_REBOT_REASON_FILE);
         return ret;
     }
-    fread(buffer, 1024, 1, fp);
+    int readRet = fread(buffer, 1024, 1, fp);
+    if(readRet < 0){
+        RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] Failed read from %s.\n", __FUNCTION__, PREVIOUS_REBOT_REASON_FILE);
+        fclose(fp);
+        return ret;
+    }
     RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"Previous Reboot Info buffer: %s\n", buffer);
     fclose(fp);
 

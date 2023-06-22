@@ -112,7 +112,7 @@ void NotificationHandler::pushNotification(const char* destination, const char* 
     }
     else
     {
-        paramNotify->notifyDest = destination ? strdup (destination) : NULL;
+        paramNotify->notifyDest = strdup (destination);
         paramNotify->notifyPayload = (char*) payload;
 
         notify_data->notify = paramNotify;

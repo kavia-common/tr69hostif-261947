@@ -41,29 +41,11 @@ int XRFCStorage::getValue(HOSTIF_MsgData_t *stMsgData)
     if (!init()) {
         return NOK;
     }
-
-    int ret = NOK;
-
     const std::string &paramValue = m_storage.value(stMsgData->paramName);
-    ret = paramValue.empty() ? NOK : OK;
-
-    // FIXME:: problem with tr181Set, it expects OK and will call set on a value if the
-    // get return ok. This override should be removed one tr181Set is fixed.
-    ret = OK;
-
-    // if there is no value no need to unnecessary work, just return failure
-    if (ret == NOK) {
-        //stMsgData->faultCode = fcInvalidParameterName;
-        return ret;
-    }
-
-    // FIXME:: we don't set type of param. It should have happen before the profiles.
-    // everyone should follow data-model.xml and no one should be expected to set it
-    // or overrirde.
 
     putValue(stMsgData, paramValue);
 
-    return ret;
+    return OK;
 }
 
 int  XRFCStorage::setValue(HOSTIF_MsgData_t *stMsgData)

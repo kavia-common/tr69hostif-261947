@@ -98,7 +98,7 @@ static WAL_STATUS get_AttribValues_tr69hostIf(HOSTIF_MsgData_t *ptrParam)
 {
     int retStatus = -1;
     ptrParam->reqType = HOSTIF_GETATTRIB;
-    hostIf_GetAttributesMsgHandler(ptrParam);
+    retStatus = hostIf_GetAttributesMsgHandler(ptrParam);
     if(retStatus != 0) {
         RDK_LOG(RDK_LOG_ERROR,LOG_PARODUS_IF,"[%s:%s:%d] Failed in IARM_Bus_Call(), with return value: %d\n", __FILE__, __FUNCTION__, __LINE__, retStatus);
         return WAL_ERR_INVALID_PARAM;

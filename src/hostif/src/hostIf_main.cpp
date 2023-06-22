@@ -576,44 +576,45 @@ void quit_handler (int sig_received)
 
 void exit_gracefully (int sig_received)
 {
-
-    if((pthread_mutex_trylock(&graceful_exit_mutex) == 0) && (isShutdownTriggered == 0)) {
-        RDK_LOG(RDK_LOG_NOTICE,LOG_TR69HOSTIF,"[%s:%s] Entering..\n", __FUNCTION__, __FILE__);
-        isShutdownTriggered = 1;
+    if(isShutdownTriggered == 0) {
+        if(pthread_mutex_trylock(&graceful_exit_mutex) == 0) {
+            RDK_LOG(RDK_LOG_NOTICE,LOG_TR69HOSTIF,"[%s:%s] Entering..\n", __FUNCTION__, __FILE__);
+            isShutdownTriggered = 1;
 
 #if defined(USE_WIFI_PROFILE)
-        /* Perform the necessary operations to shut down the WiFi device */
-        WiFiDevice::shutdown();
+            /* Perform the necessary operations to shut down the WiFi device */
+            WiFiDevice::shutdown();
 #endif
 
 #if defined(PARODUS_ENABLE)
-        // Kill Parodus Thread
-        stop_parodus_recv_wait();
+            // Kill Parodus Thread
+            stop_parodus_recv_wait();
 #endif
 
-        /*Stop libSoup server and exit Json Thread */
-        hostIf_HttpServerStop();
+            /*Stop libSoup server and exit Json Thread */
+            hostIf_HttpServerStop();
 
-        updateHandler::stop();
-        XBSStore::getInstance()->stop();
+            updateHandler::stop();
+            XBSStore::getInstance()->stop();
 
-        if(logfile) fclose (logfile);
+            if(logfile) fclose (logfile);
 
-        if(paramMgrhash) {
-            g_hash_table_destroy(paramMgrhash);
-            paramMgrhash = NULL;
-        }
-        hostIf_IARM_IF_Stop();
+            if(paramMgrhash) {
+                g_hash_table_destroy(paramMgrhash);
+                paramMgrhash = NULL;
+            }
+            hostIf_IARM_IF_Stop();
 
-        RDK_LOG(RDK_LOG_NOTICE,LOG_TR69HOSTIF,"[%s:%s] Exiting program gracefully..\n", __FUNCTION__, __FILE__);
-        if (g_main_loop_is_running(main_loop)) {
-            g_main_loop_quit(main_loop);
+            RDK_LOG(RDK_LOG_NOTICE,LOG_TR69HOSTIF,"[%s:%s] Exiting program gracefully..\n", __FUNCTION__, __FILE__);
+            if (g_main_loop_is_running(main_loop)) {
+                g_main_loop_quit(main_loop);
 #ifndef NEW_HTTP_SERVER_DISABLE
-            /*Stop HTTP Server Thread*/
-            HttpServerStop();
+                /*Stop HTTP Server Thread*/
+                HttpServerStop();
 #endif
+            }
+            pthread_mutex_unlock(&graceful_exit_mutex);
         }
-        pthread_mutex_unlock(&graceful_exit_mutex);
     }
 }
 

@@ -318,7 +318,13 @@ static void get_parodus_url(char *parodus_url, char *client_url)
             webpaCfgFile = (char *) malloc(sizeof(char) * (ch_count + 1));
             if(webpaCfgFile)
             {
-                fread(webpaCfgFile, 1, ch_count,fp);
+                int readRet = fread(webpaCfgFile, 1, ch_count,fp);
+                if(readRet < 0){
+                    RDK_LOG(RDK_LOG_ERROR,LOG_PARODUS_IF,"[%s] Failed read from %s.\n", __FUNCTION__, webpaCfgFile);
+                    fclose(fp);
+                    free(webpaCfgFile);
+                    return;
+                }
                 webpaCfgFile[ch_count] ='\0';
                 fclose(fp);
                 //CID:18143 - NEGATIVE RETURNS - since ch_count cannot be negative
