@@ -348,12 +348,16 @@ void hostif_InterfaceStack::closeAllInstances()
     {
         GList* tmp_list = g_hash_table_get_values (stIshash);
 
-        while(tmp_list)
+        GList* current = tmp_list;
+
+        while(current)
         {
-            hostif_InterfaceStack* pDev = (hostif_InterfaceStack *)tmp_list->data;
-            tmp_list = tmp_list->next;
+            hostif_InterfaceStack* pDev = (hostif_InterfaceStack *)current->data;
+            current = current->next;
             closeInstance(pDev);
         }
+
+        g_list_free(tmp_list);
     }
 }
 

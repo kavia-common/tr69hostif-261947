@@ -151,12 +151,16 @@ void hostIf_DeviceProcess::closeAllInstances()
     {
         GList* tmp_list = g_hash_table_get_values (ifHash);
 
-        while(tmp_list)
+        GList* current = tmp_list;
+
+        while(current)
         {
-            hostIf_DeviceProcess* pDev = (hostIf_DeviceProcess *)tmp_list->data;
-            tmp_list = tmp_list->next;
+            hostIf_DeviceProcess* pDev = (hostIf_DeviceProcess *)current->data;
+            current = current->next;
             closeInstance(pDev);
         }
+
+        g_list_free(tmp_list);
     }
 }
 

@@ -129,12 +129,16 @@ void hostIf_STBServiceAudioInterface::closeAllInstances()
     {
         GList* tmp_list = g_hash_table_get_values (ifHash);
 
-        while(tmp_list)
+        GList* current = tmp_list;
+
+        while(current)
         {
-            hostIf_STBServiceAudioInterface* pDev = (hostIf_STBServiceAudioInterface *)tmp_list->data;
-            tmp_list = tmp_list->next;
+            hostIf_STBServiceAudioInterface* pDev = (hostIf_STBServiceAudioInterface *)current->data;
+            current = current->next;
             closeInstance(pDev);
         }
+
+        g_list_free(tmp_list);
     }
 }
 

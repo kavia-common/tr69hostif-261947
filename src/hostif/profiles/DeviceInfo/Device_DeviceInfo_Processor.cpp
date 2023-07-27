@@ -94,12 +94,16 @@ void hostIf_DeviceProcessorInterface::closeAllInstances()
     {
         GList* tmp_list = g_hash_table_get_values (ifHash);
 
-        while(tmp_list)
+        GList* current = tmp_list;
+
+        while(current)
         {
-            hostIf_DeviceProcessorInterface* pDev = (hostIf_DeviceProcessorInterface *)tmp_list->data;
-            tmp_list = tmp_list->next;
+            hostIf_DeviceProcessorInterface* pDev = (hostIf_DeviceProcessorInterface *)current->data;
+            current = current->next;
             closeInstance(pDev);
         }
+
+        g_list_free(tmp_list);
     }
 }
 

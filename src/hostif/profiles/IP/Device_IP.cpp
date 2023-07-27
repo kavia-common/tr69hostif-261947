@@ -123,12 +123,16 @@ void hostIf_IP::closeAllInstances()
     {
         GList* tmp_list = g_hash_table_get_values (ifHash);
 
-        while(tmp_list)
+        GList* current = tmp_list;
+
+        while(current)
         {
-            hostIf_IP* pDev = (hostIf_IP *)tmp_list->data;
-            tmp_list = tmp_list->next;
+            hostIf_IP* pDev = (hostIf_IP *)current->data;
+            current = current->next;
             closeInstance(pDev);
         }
+
+        g_list_free(tmp_list);
     }
 }
 

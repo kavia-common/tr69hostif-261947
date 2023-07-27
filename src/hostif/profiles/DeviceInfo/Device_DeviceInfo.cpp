@@ -247,12 +247,16 @@ void hostIf_DeviceInfo::closeAllInstances()
     {
         GList* tmp_list = g_hash_table_get_values (ifHash);
 
-        while(tmp_list)
+        GList* current = tmp_list;
+
+        while(current)
         {
-            hostIf_DeviceInfo* pDev = (hostIf_DeviceInfo *)tmp_list->data;
-            tmp_list = tmp_list->next;
+            hostIf_DeviceInfo* pDev = (hostIf_DeviceInfo *)current->data;
+            current = current->next;
             closeInstance(pDev);
         }
+
+        g_list_free(tmp_list);
     }
 }
 
@@ -2369,22 +2373,32 @@ int hostIf_DeviceInfo::set_Device_DeviceInfo_X_RDKCENTRAL_COM_Syndication_Partne
 
                 if(curl_easy_setopt(curl, CURLOPT_HTTPHEADER, list) != CURLE_OK) {
                     RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s: curl setup failed for CURLOPT_HTTPHEADER\n", __FUNCTION__, __LINE__);
+                    curl_easy_cleanup(curl);
+                    curl_slist_free_all(list);
                     return NOK;
                 }
                 if(curl_easy_setopt(curl, CURLOPT_POST, 1L) != CURLE_OK) {
                     RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s: curl setup failed for CURLOPT_POST\n", __FUNCTION__, __LINE__);
+                    curl_easy_cleanup(curl);
+                    curl_slist_free_all(list);
                     return NOK;
                 }
                 if(curl_easy_setopt(curl, CURLOPT_POSTFIELDSIZE, (long)postData.length()) != CURLE_OK) {
                     RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s: curl setup failed for CURLOPT_POSTFIELDSIZE\n", __FUNCTION__, __LINE__);
+                    curl_easy_cleanup(curl);
+                    curl_slist_free_all(list);
                     return NOK;
                 }
                 if(curl_easy_setopt(curl, CURLOPT_POSTFIELDS, postData.c_str()) != CURLE_OK) {
                     RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s: curl setup failed for CURLOPT_POSTFIELDS\n", __FUNCTION__, __LINE__);
+                    curl_easy_cleanup(curl);
+                    curl_slist_free_all(list);
                     return NOK;
                 }
                 if(curl_easy_setopt(curl, CURLOPT_URL, JSONRPC_URL) != CURLE_OK) {
                     RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s: curl setup failed for CURLOPT_URL\n", __FUNCTION__, __LINE__);
+                    curl_easy_cleanup(curl);
+                    curl_slist_free_all(list);
                     return NOK;
                 }
 
@@ -3624,26 +3638,38 @@ int hostIf_DeviceInfo::get_xRDKCentralComRFCAccountId(HOSTIF_MsgData_t *stMsgDat
 
         if(curl_easy_setopt(curl, CURLOPT_HTTPHEADER, list) != CURLE_OK){
             RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s:%d curl setup failed for CURLOPT_HTTPHEADER\n", __FUNCTION__, __LINE__);
+            curl_easy_cleanup(curl);
+            curl_slist_free_all(list);
             return NOK;
         }
         if(curl_easy_setopt(curl, CURLOPT_POST, 1L) != CURLE_OK){
             RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s:%d curl setup failed for CURLOPT_POST\n", __FUNCTION__, __LINE__);
+            curl_easy_cleanup(curl);
+            curl_slist_free_all(list);
             return NOK;
         }
         if(curl_easy_setopt(curl, CURLOPT_POSTFIELDS, postData.c_str()) != CURLE_OK){
             RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s:%d curl setup failed for CURLOPT_POSTFIELDS\n", __FUNCTION__, __LINE__);
+            curl_easy_cleanup(curl);
+            curl_slist_free_all(list);
             return NOK;
         }
         if(curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, writeCurlResponse) != CURLE_OK){
             RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s:%d curl setup failed for CURLOPT_WRITEFUNCTION\n", __FUNCTION__, __LINE__);
+            curl_easy_cleanup(curl);
+            curl_slist_free_all(list);
             return NOK;
         }
         if(curl_easy_setopt(curl, CURLOPT_WRITEDATA, &response) != CURLE_OK){
             RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s:%d curl setup failed for CURLOPT_WRITEDATA\n", __FUNCTION__, __LINE__);
+            curl_easy_cleanup(curl);
+            curl_slist_free_all(list);
             return NOK;
         }
         if(curl_easy_setopt(curl, CURLOPT_URL, JSONRPC_URL) != CURLE_OK){
             RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s: curl setup failed for CURLOPT_URL\n", __FUNCTION__, __LINE__);
+            curl_easy_cleanup(curl);
+            curl_slist_free_all(list);
             return NOK;
         }
 
@@ -4760,26 +4786,38 @@ int hostIf_DeviceInfo::get_X_RDKCENTRAL_COM_experience( HOSTIF_MsgData_t *stMsgD
 
         if(curl_easy_setopt(curl, CURLOPT_HTTPHEADER, list) != CURLE_OK){
             RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s:%d curl setup failed for CURLOPT_HTTPHEADER\n", __FUNCTION__, __LINE__);
+            curl_easy_cleanup(curl);
+            curl_slist_free_all(list);
             return NOK;
         }
         if(curl_easy_setopt(curl, CURLOPT_POST, 1L) != CURLE_OK){
             RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s:%d curl setup failed for CURLOPT_POST\n", __FUNCTION__, __LINE__);
+            curl_easy_cleanup(curl);
+            curl_slist_free_all(list);
             return NOK;
         }
         if(curl_easy_setopt(curl, CURLOPT_POSTFIELDS, postData.c_str()) != CURLE_OK){
             RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s:%d curl setup failed for CURLOPT_POSTFIELDS\n", __FUNCTION__, __LINE__);
+            curl_easy_cleanup(curl);
+            curl_slist_free_all(list);
             return NOK;
         }
         if(curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, writeCurlResponse) != CURLE_OK){
             RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s:%d curl setup failed for CURLOPT_WRITEFUNCTION\n", __FUNCTION__, __LINE__);
+            curl_easy_cleanup(curl);
+            curl_slist_free_all(list);
             return NOK;
         }
         if(curl_easy_setopt(curl, CURLOPT_WRITEDATA, &resp) != CURLE_OK){
             RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s:%d curl setup failed for CURLOPT_WRITEDATA\n", __FUNCTION__, __LINE__);
+            curl_easy_cleanup(curl);
+            curl_slist_free_all(list);
             return NOK;
         }
         if(curl_easy_setopt(curl, CURLOPT_URL, JSONRPC_URL) != CURLE_OK){
             RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s:%d curl setup failed for CURLOPT_URL\n", __FUNCTION__, __LINE__);
+            curl_easy_cleanup(curl);
+            curl_slist_free_all(list);
             return NOK;
         }
 

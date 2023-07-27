@@ -202,12 +202,16 @@ void hostIf_IPv4Address::closeAllInstances()
     {
         GList* tmp_list = g_hash_table_get_values (ifHash);
 
-        while(tmp_list)
+        GList* current = tmp_list;
+
+        while(current)
         {
-            hostIf_IPv4Address* pDev = (hostIf_IPv4Address *)tmp_list->data;
-            tmp_list = tmp_list->next;
+            hostIf_IPv4Address* pDev = (hostIf_IPv4Address *)current->data;
+            current = current->next;
             closeInstance(pDev);
         }
+
+        g_list_free(tmp_list);
     }
 }
 
