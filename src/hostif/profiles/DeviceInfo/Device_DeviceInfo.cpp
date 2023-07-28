@@ -107,6 +107,7 @@
 #define MODEL_NAME_FILE                    "/tmp/.model"
 #define PREVIOUS_REBOT_REASON_FILE         "/opt/secure/reboot/previousreboot.info"
 #define NTPENABLED_FILE                    "/opt/.ntpEnabled"
+#define RDKV_DAB_ENABLE_FILE               "/opt/dab-enable"
 #define TR069DOSLIMIT_THRESHOLD            "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Tr069DoSLimit.Threshold"
 #define MIN_TR69_DOS_THRESHOLD 0
 #define MAX_TR69_DOS_THRESHOLD 30
@@ -588,7 +589,7 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_ManufacturerOUI(HOSTIF_MsgData_t * 
                 strncpy((char *)stMsgData->paramValue, param.buffer, param.bufLen);
                 stMsgData->paramValue[param.bufLen+1] = '\0';
                 stMsgData->paramLen = param.bufLen;
-#endif              
+#endif
                 if(bCalledManufacturerOUI && pChanged && strncmp(stMsgData->paramValue,backupManufacturerOUI,_BUF_LEN_16 ))
                 {
                     *pChanged =  true;
@@ -2699,7 +2700,7 @@ int hostIf_DeviceInfo::findLocalPortAvailable()
         address.sin_addr.s_addr = inet_addr("127.0.0.1");
         address.sin_port = htons(port);
 
-        sockfd = socket(AF_INET, SOCK_STREAM, 0);        
+        sockfd = socket(AF_INET, SOCK_STREAM, 0);
 
         if(sockfd >= 0){
             status = connect(sockfd, (struct sockaddr *)&address, sizeof(address));
@@ -2713,7 +2714,7 @@ int hostIf_DeviceInfo::findLocalPortAvailable()
 
             RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Port %d is in use.\n", __FUNCTION__, port);
             close(sockfd);
-            
+
         }
         else{
             RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s:%d] Socket failed with  \'%s\'..\n", __FUNCTION__, __LINE__, strerror (errno) );
@@ -3401,6 +3402,10 @@ int hostIf_DeviceInfo::set_xRDKCentralComRFC(HOSTIF_MsgData_t * stMsgData)
     {
         ret = set_xRDKCentralComHdrRFCEnable(stMsgData);
     }
+    else if (strcasecmp(stMsgData->paramName,DAB_RFC_ENABLE) == 0)
+    {
+        ret = set_xRDKCentralComDABRFCEnable(stMsgData);
+    }
     else if (strcasecmp(stMsgData->paramName,UHD_RFC_ENABLE) == 0)
     {
         ret = set_xRDKCentralComUhdRFCEnable(stMsgData);
@@ -3876,6 +3881,32 @@ int hostIf_DeviceInfo::set_xRDKCentralComHdrRFCEnable(HOSTIF_MsgData_t *stMsgDat
         enable = get_boolean(stMsgData->paramValue);
         device::VideoDevice decoder = device::Host::getInstance().getVideoDevices().at(0);
         decoder.forceDisableHDRSupport(!enable);
+        RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s:%d] Successfully set \"%s\" to \"%d\". \n", __FUNCTION__, __LINE__, stMsgData->paramName, enable);
+        ret = OK;
+    }
+    else
+    {
+        RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s:%d] Failed due to wrong data type for %s, please use boolean(0/1) to set.\n", __FUNCTION__, __LINE__, stMsgData->paramName);
+        stMsgData->faultCode = fcInvalidParameterType;
+    }
+
+    return ret;
+}
+
+int hostIf_DeviceInfo::set_xRDKCentralComDABRFCEnable(HOSTIF_MsgData_t *stMsgData)
+{
+    int ret = NOK;
+    bool enable = false;
+    LOG_ENTRY_EXIT;
+    if(stMsgData->paramtype == hostIf_BooleanType)
+    {
+        enable = get_boolean(stMsgData->paramValue);
+        if (enable) {
+            ofstream dabStatusFile(RDKV_DAB_ENABLE_FILE);
+            dabStatusFile.close();
+        } else {
+            remove(RDKV_DAB_ENABLE_FILE);
+        }
         RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s:%d] Successfully set \"%s\" to \"%d\". \n", __FUNCTION__, __LINE__, stMsgData->paramName, enable);
         ret = OK;
     }
@@ -4856,7 +4887,7 @@ int hostIf_DeviceInfo::set_xRDKDownloadManager_InstallPackage(HOSTIF_MsgData_t *
     int ret = NOK;
     const char *rdm_comm = "/etc/rdm/rdmBundleMgr.sh";
     char *install_cmd = NULL;
-  
+
     RDK_LOG(RDK_LOG_TRACE1, LOG_TR69HOSTIF, "[%s] Entering..\n", __FUNCTION__ );
 
     if((!stMsgData) || strlen(stMsgData->paramValue) == 0 ) {
