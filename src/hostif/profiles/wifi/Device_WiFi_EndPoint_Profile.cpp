@@ -87,12 +87,16 @@ void hostIf_WiFi_EndPoint_Profile::closeAllInstances()
     {
         GList* tmp_list = g_hash_table_get_values (ifHash);
 
-        while(tmp_list)
+        GList* current = tmp_list;
+
+        while(current)
         {
-            hostIf_WiFi_EndPoint_Profile* pDev = (hostIf_WiFi_EndPoint_Profile *)tmp_list->data;
-            tmp_list = tmp_list->next;
+            hostIf_WiFi_EndPoint_Profile* pDev = (hostIf_WiFi_EndPoint_Profile *)current->data;
+            current = current->next;
             closeInstance(pDev);
         }
+
+        g_list_free(tmp_list);
     }
 }
 /*
