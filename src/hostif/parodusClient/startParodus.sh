@@ -26,6 +26,7 @@ CRUD_CONFIG_FILE="/opt/parodus_cfg.json"
 SSL_CERT_FILE="/etc/ssl/certs/ca-certificates.crt"
 CONFIG_RES_FILE="/tmp/adzvfchig-res.mch"
 JWT_KEY="/etc/ssl/certs/webpa-rs256.pem"
+RECORD_JWT_PAYLOAD_FILE="/tmp/xmidt-jwt-payload.json"
 DNS_TEXT_URL=$(tr181 -g Device.X_RDK_WebPA_DNSText.URL 2>&1)
 if [ -z "$DNS_TEXT_URL" ]; then
    DNS_TEXT_URL="fabric.xmidt.comcast.net"
@@ -185,7 +186,7 @@ parodus_start_up()
     fi
 
     sync
-    PARODUS_ARGS=" --hw-mac=$HwMac --webpa-ping-time=$PingWaitTime --webpa-interface-used=$NwInterface --webpa-url=$ServerIP --partner-id=$PartnerId --webpa-backoff-max=9 --ssl-cert-path=$SSL_CERT_FILE  --acquire-jwt=$ACQUIRE_JWT --dns-txt-url=$DNS_TEXT_URL --jwt-public-key-file=$JWT_KEY --jwt-algo=RS256 --crud-config-file=$CRUD_CONFIG_FILE  --hw-manufacturer=$Manufacture --fw-name=$Image --hw-model=$Model --hw-serial-number=$Serial --boot-time=$BootTime --hw-last-reboot-reason=$reboot_reason --client-cert-path=$clientCertPath --token-server-url=$TOKEN_SERVER_URL"
+    PARODUS_ARGS=" --hw-mac=$HwMac --webpa-ping-time=$PingWaitTime --webpa-interface-used=$NwInterface --webpa-url=$ServerIP --partner-id=$PartnerId --webpa-backoff-max=9 --ssl-cert-path=$SSL_CERT_FILE  --acquire-jwt=$ACQUIRE_JWT --dns-txt-url=$DNS_TEXT_URL --jwt-public-key-file=$JWT_KEY --jwt-algo=RS256 --record-jwt-payload=$RECORD_JWT_PAYLOAD_FILE --crud-config-file=$CRUD_CONFIG_FILE  --hw-manufacturer=$Manufacture --fw-name=$Image --hw-model=$Model --hw-serial-number=$Serial --boot-time=$BootTime --hw-last-reboot-reason=$reboot_reason --client-cert-path=$clientCertPath --token-server-url=$TOKEN_SERVER_URL"
 
     echo "Starting parodus with arguments $PARODUS_ARGS "
     /usr/bin/parodus $PARODUS_ARGS &
