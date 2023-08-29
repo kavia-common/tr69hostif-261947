@@ -1672,12 +1672,13 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_ProcessorNumberOfEntries(HOSTIF_Msg
     if(fgets(resultBuff, 200,fp)!=NULL) {
         sscanf(resultBuff,"%d",&noOfProcessorEntries);
     }
-    if(noOfProcessorEntries < 0 && noOfProcessorEntries > 16){ 
+  
+    pclose(fp);
+  
+    if(noOfProcessorEntries < 0 || noOfProcessorEntries > 16){ 
         RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"%s(): returned value outside of valid bounds: %d\n", __FUNCTION__, noOfProcessorEntries);
         return NOK;
     }
-
-    pclose(fp);
 
     RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"%s(): Processors Count: [%d]\n", __FUNCTION__, noOfProcessorEntries);
 
@@ -2324,31 +2325,31 @@ int hostIf_DeviceInfo::set_Device_DeviceInfo_X_RDKCENTRAL_COM_Syndication_Partne
                 list = curl_slist_append(list, "Content-Type: application/json");
 
                 if(curl_easy_setopt(curl, CURLOPT_HTTPHEADER, list) != CURLE_OK) {
-                    RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s: curl setup failed for CURLOPT_HTTPHEADER\n", __FUNCTION__, __LINE__);
+                    RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s:%d] curl setup failed for CURLOPT_HTTPHEADER\n", __FUNCTION__, __LINE__);
                     curl_easy_cleanup(curl);
                     curl_slist_free_all(list);
                     return NOK;
                 }
                 if(curl_easy_setopt(curl, CURLOPT_POST, 1L) != CURLE_OK) {
-                    RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s: curl setup failed for CURLOPT_POST\n", __FUNCTION__, __LINE__);
+                    RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s:%d]: curl setup failed for CURLOPT_POST\n", __FUNCTION__, __LINE__);
                     curl_easy_cleanup(curl);
                     curl_slist_free_all(list);
                     return NOK;
                 }
                 if(curl_easy_setopt(curl, CURLOPT_POSTFIELDSIZE, (long)postData.length()) != CURLE_OK) {
-                    RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s: curl setup failed for CURLOPT_POSTFIELDSIZE\n", __FUNCTION__, __LINE__);
+                    RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s:%d]: curl setup failed for CURLOPT_POSTFIELDSIZE\n", __FUNCTION__, __LINE__);
                     curl_easy_cleanup(curl);
                     curl_slist_free_all(list);
                     return NOK;
                 }
                 if(curl_easy_setopt(curl, CURLOPT_POSTFIELDS, postData.c_str()) != CURLE_OK) {
-                    RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s: curl setup failed for CURLOPT_POSTFIELDS\n", __FUNCTION__, __LINE__);
+                    RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s:%d]: curl setup failed for CURLOPT_POSTFIELDS\n", __FUNCTION__, __LINE__);
                     curl_easy_cleanup(curl);
                     curl_slist_free_all(list);
                     return NOK;
                 }
                 if(curl_easy_setopt(curl, CURLOPT_URL, JSONRPC_URL) != CURLE_OK) {
-                    RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s: curl setup failed for CURLOPT_URL\n", __FUNCTION__, __LINE__);
+                    RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s:%d]: curl setup failed for CURLOPT_URL\n", __FUNCTION__, __LINE__);
                     curl_easy_cleanup(curl);
                     curl_slist_free_all(list);
                     return NOK;
@@ -3623,7 +3624,7 @@ int hostIf_DeviceInfo::get_xRDKCentralComRFCAccountId(HOSTIF_MsgData_t *stMsgDat
             return NOK;
         }
         if(curl_easy_setopt(curl, CURLOPT_URL, JSONRPC_URL) != CURLE_OK){
-            RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s: curl setup failed for CURLOPT_URL\n", __FUNCTION__, __LINE__);
+            RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s:%d: curl setup failed for CURLOPT_URL\n", __FUNCTION__, __LINE__);
             curl_easy_cleanup(curl);
             curl_slist_free_all(list);
             return NOK;
