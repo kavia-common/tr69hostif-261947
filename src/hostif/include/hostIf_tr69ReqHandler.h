@@ -83,7 +83,6 @@
 
 
 #define IARM_BUS_TR69HOSTIFMGR_NAME                                            "tr69HostIfMgr"  /*!< Host-If manager IARM bus name */
-#define IARM_TR69_CLIENT        												"tr69Client"
 bool hostIf_IARM_IF_Start();
 void hostIf_IARM_IF_Stop();
 /*

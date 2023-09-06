@@ -37,9 +37,6 @@
 #include "libIARM.h"
 #include "sysMgr.h"
 #include "pwrMgr.h"
-#if defined MEDIA_CLIENT && defined TR69AGENT_SUPPORT
-#include "integrationSettings.h"
-#endif
 #ifdef SNMP_ADAPTER_ENABLED
 #include "hostIf_SNMPClient_ReqHandler.h"
 #endif
@@ -164,12 +161,6 @@ static bool TR69_HostIf_Mgr_Get_RegisterCall()
 
     /* Notification RPC:*/
     IARM_Bus_RegisterEvent(IARM_BUS_TR69HOSTIFMGR_EVENT_MAX);
-#if defined MEDIA_CLIENT && defined TR69AGENT_SUPPORT
-    /* Register Event Handler for IARM_TR69_CLIENT for ACS Connection status */
-    IARM_Bus_RegisterEventHandler(IARM_TR69_CLIENT, IARM_BUS_TR69Agent_ACS_CONN_EVENT, _hostIf_EventHandler);
-#endif
-    /* Register Sys manager Event Handler for IARM_TR69_CLIENT for ACS Connection status */
-    IARM_Bus_RegisterEventHandler(IARM_BUS_SYSMGR_NAME, IARM_BUS_SYSMGR_SYSSTATE_GATEWAY_CONNECTION, _hostIf_EventHandler);
     IARM_Bus_RegisterEventHandler(IARM_BUS_PWRMGR_NAME,IARM_BUS_PWRMGR_EVENT_MODECHANGED, _hostIf_EventHandler);
 
     RDK_LOG(RDK_LOG_TRACE1,LOG_TR69HOSTIF,"[%s:%s] Exiting..\n", __FUNCTION__, __FILE__);
@@ -404,33 +395,7 @@ static IARM_Result_t _Gettr69HostIfMgr(void *arg)
 static void _hostIf_EventHandler(const char *owner, IARM_EventId_t eventId, void *data, size_t len)
 {
     RDK_LOG(RDK_LOG_TRACE1,LOG_TR69HOSTIF,"[%s:%s] Entering..\n", __FUNCTION__, __FILE__);
-    if (0 == strcmp(owner, IARM_TR69_CLIENT))
-    {
-#if defined MEDIA_CLIENT && defined TR69AGENT_SUPPORT
-        IARM_Bus_TR69Agent_EventData_t *tr69AgentData = (IARM_Bus_TR69Agent_EventData_t *)data;
-        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%s] EventId: %d value : %d \n", __FILE__, __FUNCTION__, (IARM_Bus_tr69Agent_EventId_t)eventId, tr69AgentData->value);
-
-        switch (eventId)
-        {
-        case IARM_BUS_TR69Agent_ACS_CONN_EVENT:
-            set_ACSStatus((tr69AgentData->value == ACS_CONNECTED) ? true: false);
-            RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%s] get_ACSStatus :%d \n", __FUNCTION__, __FILE__, get_ACSStatus());
-            break;
-        default:
-            break;
-        }
-#endif
-    }
-    else if (0 == strcmp(owner, IARM_BUS_SYSMGR_NAME))
-    {
-        IARM_Bus_SYSMgr_EventData_t *eventData = (IARM_Bus_SYSMgr_EventData_t*)data;
-        int gatewayConnState = eventData->data.systemStates.state;
-        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%s:%d] Getting events from %s  for Gateway Connection State : %d\n", __FILE__, __FUNCTION__, __LINE__, IARM_BUS_SYSMGR_NAME, gatewayConnState);
-
-        set_ACSStatus((gatewayConnState) ? true: false);
-
-    }
-    else if (0 == strcmp(owner, IARM_BUS_PWRMGR_NAME))
+    if (0 == strcmp(owner, IARM_BUS_PWRMGR_NAME))
     {
         errno_t rc = -1;
         HOSTIF_MsgData_t stRfcData = {0};

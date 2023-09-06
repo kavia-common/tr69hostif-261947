@@ -126,7 +126,6 @@ GMutex* hostIf_DeviceInfo::m_mutex = NULL;
 void *ResetFunc(void *);
 
 
-static int get_ParamValue_From_TR69Agent(HOSTIF_MsgData_t *);
 static char stbMacCache[TR69HOSTIFMGR_MAX_PARAM_LEN] = {'\0'};
 static string reverseSSHArgs,shortsArgs,nonShortsArgs;
 map<string,string> stunnelSSHArgs;
@@ -1787,14 +1786,13 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_MemoryStatus_Free (HOSTIF_MsgData_t
  * @brief This method is updated with the boot status of the device at the time of query.
  * If the device is currently starting up, this parameter will hold boot status as per the
  * boot sequence of the device.
- * BootStatus string - Boot status for an STB CPE via TR-069 ACS when powered On.
+ * BootStatus string - Boot status for an STB CPE
  * Enumeration of :
  *  			Coax connection confirmed, MoCA enabled
  *  			Discovering MoCA Network Coordinator: MoCA MAC: xx:xx:xx:xx:xx:xx
  *  			Joining MoCA Network
  *  			Connection successful
  *  			Acquiring IP Address from Gateway
- *  			Contacting ACS
  *  			Contacting XRE
  *
  * @param[out] stMsgData TR-069 Host interface message request.
@@ -1808,8 +1806,6 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_MemoryStatus_Free (HOSTIF_MsgData_t
  */
 int hostIf_DeviceInfo::get_Device_DeviceInfo_X_RDKCENTRAL_COM_BootStatus (HOSTIF_MsgData_t * stMsgData, bool *pChanged)
 {
-
-    bool check_AcsConnStatus = false;
     bool check_XreConnStatus = false;
     char statusStr[TR69HOSTIFMGR_MAX_PARAM_LEN] = {'\0'};
     errno_t rc = -1;
@@ -1830,70 +1826,25 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_X_RDKCENTRAL_COM_BootStatus (HOSTIF
 
     if(mocaStatus == OK)
     {
-        check_AcsConnStatus = true;
+        check_XreConnStatus = true;
     }
 #else
-    check_AcsConnStatus = true;
+    check_XreConnStatus = true;
 #endif
 
     /**
-     * Check for Gateway Connection State
-     *  4. Connection successful
-     *  5. Acquiring IP Address from Gateway(Not valid)
-     */
-
-
-    /*
-     *
-     * */
-    HOSTIF_MsgData_t stTR069SupportData = {0};
-    snprintf(stTR069SupportData.paramName, TR69HOSTIFMGR_MAX_PARAM_LEN-1, "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.TR069support.Enable");
-    stTR069SupportData.paramtype = hostIf_BooleanType;
-    get_xRDKCentralComRFC(&stTR069SupportData);
-
-    bool isTr69RfcEnabled = get_boolean(stTR069SupportData.paramValue);
-
-    check_AcsConnStatus = (isTr69RfcEnabled)?true:false;
-
-    RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s:%d] %s: %d\n",  __FUNCTION__, __LINE__, stTR069SupportData.paramName, isTr69RfcEnabled);
-
-    /**
-     * Check for ACS Connection State
-     *   6. Contacting ACS
-     */
-
-    if(check_AcsConnStatus)
-    {
-        if(get_ACSStatus() == true)
-        {
-            memset(statusStr, '\0', TR69HOSTIFMGR_MAX_PARAM_LEN);
-            rc=strcpy_s(statusStr,sizeof(statusStr), "Contacting ACS");
-            if(rc!=EOK)
-            {
-                ERR_CHK(rc);
-            }
-            check_XreConnStatus = true;
-        }
-//	RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%s] BootStatus: %s gAcsConnStatus: %d\n", __FILE__, __FUNCTION__, statusBuf, get_ACSStatus());
-    }
-    else {
-        check_XreConnStatus = true;
-    }
-
-    /**
      * Check for Xre Connection State
-     *   6. XRE connection established - Successful
+     *   4. XRE connection established - Successful
      */
 
 #ifdef USE_XRESRC
     if(get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_ConnectionTable_xreConnStatus(stMsgData) == OK)
     {
         const char* xreConn = "XRE connection established - Successful";
-        const char* xreConnAcs = "XRE connection established, ACS connection in progresss";
 
         if(strcasecmp(stMsgData->paramValue, "Connected" ) == 0) {
             memset(stMsgData->paramValue, '\0', TR69HOSTIFMGR_MAX_PARAM_LEN);
-            snprintf(statusStr, TR69HOSTIFMGR_MAX_PARAM_LEN -1, ((check_XreConnStatus)?xreConn:((check_AcsConnStatus)?xreConnAcs:xreConn)));
+            snprintf(statusStr, TR69HOSTIFMGR_MAX_PARAM_LEN -1, xreConn);
         }
     }
 #endif /*USE_XRESRC*/
@@ -4063,50 +4014,6 @@ int hostIf_DeviceInfo::set_xRDKCentralComRFCVideoTelFreq(HOSTIF_MsgData_t *stMsg
     return ret;
 }
 #endif
-int get_ParamValue_From_TR69Agent(HOSTIF_MsgData_t * stMsgData)
-{
-    int ret = OK;
-    FILE *fp;
-    char cmd[400] = {'\0'};
-    snprintf(cmd, 400, "%s %s %s","/usr/local/tr69agent/host-if -H 127.0.0.1 -p 56981 -g", stMsgData->paramName, "| grep -i Value | cut -d \":\" -f2");
-
-    char result[50] = {'\0'};
-    char buf[50] = {'\0'};
-    static bool bCalled = false;
-
-    RDK_LOG(RDK_LOG_TRACE1,LOG_TR69HOSTIF,"[%s] CMD : [ %s ] \n",__FUNCTION__, cmd);
-
-#ifdef YOCTO_BUILD
-    fp = v_secure_popen("r", "/usr/local/tr69agent/host-if -H 127.0.0.1 -p 56981 -g %s | grep -i Value | cut -d \":\" -f2", stMsgData->paramName);
-#else
-    fp = popen(cmd,"r");
-#endif
-
-    if(fp == NULL)
-    {
-        RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF, "Error popen : Not able to read through host-if from TR69 agent.\n");
-        return -1;
-    }
-
-    if(fgets(buf,50,fp) != NULL)
-    {
-        sscanf(buf,"%49s", result);
-    }
-
-    RDK_LOG(RDK_LOG_TRACE1,LOG_TR69HOSTIF,"[%s] result %s buf %s Reset. \n",__FUNCTION__, result, buf);
-
-#ifdef YOCTO_BUILD
-    v_secure_pclose(fp);
-#else
-    pclose(fp);
-#endif
-    memset(stMsgData->paramValue, 0, TR69HOSTIFMGR_MAX_PARAM_LEN);
-    strncpy(stMsgData->paramValue, result, TR69HOSTIFMGR_MAX_PARAM_LEN );
-    stMsgData->paramtype = hostIf_StringType;
-    stMsgData->paramLen = strlen(result);
-
-    return ret;
-}
 
 /**
  * @brief This method read the firmware information which is present in
