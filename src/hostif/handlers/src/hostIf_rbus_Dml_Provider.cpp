@@ -220,19 +220,27 @@ rbusError_t TR_Dml_GetHandler(rbusHandle_t handle, rbusProperty_t inProperty, rb
                 {
                     if(defaultValue)
                     {
+		        int ival=0;
+			unsigned int uval=0;
+			unsigned long i64=0;
+			bool bval = false;
                         switch (param.paramtype)
                         {
                         case hostIf_IntegerType:
-                            rbusValue_SetInt32(value, *((int *)defaultValue));
+			    ival = string_to_int(defaultValue);
+                            rbusValue_SetInt32(value, ival);
                             break;
                         case hostIf_BooleanType:
-                            rbusValue_SetBoolean(value, *((int *)defaultValue));
+			    bval = string_to_bool(defaultValue);
+                            rbusValue_SetBoolean(value, bval);
                             break;
                         case hostIf_UnsignedIntType:
-                            rbusValue_SetUInt32(value, *((unsigned int *)defaultValue));
+			    uval = string_to_uint(defaultValue);
+                            rbusValue_SetUInt32(value, uval);
                             break;
                         case hostIf_UnsignedLongType:
-                            rbusValue_SetUInt64(value, *((unsigned long long *)defaultValue));
+			    i64 = string_to_ulong(defaultValue);
+                            rbusValue_SetUInt64(value, i64);
                             break;
                         case hostIf_StringType:
                             rbusValue_SetString(value, defaultValue);

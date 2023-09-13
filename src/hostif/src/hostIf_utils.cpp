@@ -227,7 +227,7 @@ unsigned long string_to_ulong(const char *value)
 
 bool string_to_bool(const char *value)
 {
-    bool ret = (strcmp(value, "true") == 0) ? true : false;
+    bool ret = ((strcasecmp(value, "true") == 0)||(strcmp(value, "1") == 0)) ? true : false;
     return ret;
 }
 
