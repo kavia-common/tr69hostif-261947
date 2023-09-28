@@ -62,10 +62,12 @@ XBSStore* hostIf_Time::m_bsStore;
 hostIf_Time::hostIf_Time(int dev_id):
     dev_id(dev_id),
     bCalledLocalTimeZone(false),
-    bCalledCurrentLocalTime(false)
+    bCalledCurrentLocalTime(false),
+    bCalledCurrentUTCTime(false)
 {
     backupLocalTimeZone[0]='\0';
     backupCurrentLocalTime[0]='\0';
+    backupCurrentUTCTime[0]='\0';
     m_bsStore = XBSStore::getInstance();
 }
 
@@ -299,6 +301,45 @@ int hostIf_Time::set_Device_Time_LocalTimeZone(HOSTIF_MsgData_t* stMsgData)
     return NOK;
 }
 
+int hostIf_Time::get_Device_Time_CurrentUTCTime(HOSTIF_MsgData_t *stMsgData, bool *pChanged)
+{
+    time_t rawtime;
+    struct tm * timeinfo;
+    errno_t rc = -1;
+    char buffer [_BUF_LEN_64] = {'\0'};
+    RDK_LOG(RDK_LOG_TRACE1, LOG_TR69HOSTIF, "[%s:%s] Entering..\n", __FILE__, __FUNCTION__);
+    char timeZoneTmp[7];
+    memset(timeZoneTmp, 0, sizeof(timeZoneTmp));
+
+    time (&rawtime);
+    timeinfo = gmtime (&rawtime);
+
+    strftime(buffer, _BUF_LEN_64-1, "%Y-%m-%d %H:%M:%S", timeinfo);
+
+    if(bCalledCurrentUTCTime && pChanged && strncmp(buffer, backupCurrentUTCTime, _BUF_LEN_64 ))
+    {
+        *pChanged = true;
+    }
+
+    bCalledCurrentUTCTime = true;
+    rc=strcpy_s(stMsgData->paramValue, sizeof(stMsgData->paramValue), buffer);
+    if(rc!=EOK)
+    {
+        ERR_CHK(rc);
+    }
+    rc=strcpy_s(backupCurrentUTCTime, sizeof(backupCurrentUTCTime), buffer);
+    if(rc!=EOK)
+    {
+        ERR_CHK(rc);
+    }
+
+    RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%s] buffer : %s stMsgData->paramValue: %s\n", __FILE__, __FUNCTION__, buffer, stMsgData->paramValue);
+
+    stMsgData->paramtype = hostIf_StringType;
+    stMsgData->paramLen = strlen(stMsgData->paramValue);
+    RDK_LOG(RDK_LOG_TRACE1, LOG_TR69HOSTIF, "[%s:%s] Exiting..\n", __FILE__, __FUNCTION__);
+    return OK;
+}
 
 /** @} */
 /** @} */

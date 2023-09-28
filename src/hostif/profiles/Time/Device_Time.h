@@ -145,8 +145,10 @@ class hostIf_Time {
 
     bool bCalledLocalTimeZone;
     bool bCalledCurrentLocalTime;
+    bool bCalledCurrentUTCTime;
     char backupLocalTimeZone[_BUF_LEN_64];
     char backupCurrentLocalTime[_BUF_LEN_64];
+    char backupCurrentUTCTime[_BUF_LEN_64];
     hostIf_Time(int dev_id);
 
     ~hostIf_Time();
@@ -424,6 +426,15 @@ public:
      *
      */
     int get_xRDKCentralComBootstrap(HOSTIF_MsgData_t *);
+
+    /**
+     * @brief    Get the current UTC date & time.
+     *
+     * This function provides the current date and time in the UTC time zone.
+     *
+     */
+
+    int get_Device_Time_CurrentUTCTime(HOSTIF_MsgData_t *, bool *pChanged = NULL);
 
 };
 /* End of TR_069_DEVICE_TIME_SETTER_API doxygen group. */

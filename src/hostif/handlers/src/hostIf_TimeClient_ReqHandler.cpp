@@ -228,6 +228,10 @@ int TimeClientReqHandler::handleGetMsg(HOSTIF_MsgData_t *stMsgData)
             stMsgData->paramtype = hostIf_BooleanType;
             stMsgData->paramLen = sizeof(bool);
             ret = OK;
+        } 
+        else if (strcasecmp(stMsgData->paramName, "Device.Time.X_RDK_CurrentUTCTime") == 0)
+        {
+            ret = pIface->get_Device_Time_CurrentUTCTime(stMsgData);
         }
         else
         {
