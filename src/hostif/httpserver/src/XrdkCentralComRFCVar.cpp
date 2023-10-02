@@ -74,7 +74,7 @@ void XRFCVarStore::initRFCVarFileName()
                 string value = line.substr(splitterPos+1, line.length());
                 if(!strcmp(key.c_str(), RFC_VAR_KEY))
                 {
-                  m_filename = value;
+                  m_filename = std::move(value);
                   RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF, "RFC Variables FileName = %s\n", m_filename.c_str());
                 }
             }

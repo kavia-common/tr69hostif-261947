@@ -220,7 +220,7 @@ void hostIf_IP_Diagnostics_SpeedTest::processMsg(HOSTIF_MsgData_t* stMsgData)
             launch_script.open(application.c_str());
             if (launch_script.fail())
             {
-                application = application_prod;
+                application = std::move(application_prod);
                 launch_script.open(application.c_str());
                 if (launch_script.fail())
                 {

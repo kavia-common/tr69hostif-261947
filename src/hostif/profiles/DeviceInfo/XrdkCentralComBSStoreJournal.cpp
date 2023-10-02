@@ -54,7 +54,7 @@ bool XBSStoreJournal::rfcUpdateStarted()
       {
          RDK_LOG (RDK_LOG_TRACE1, LOG_TR69HOSTIF, "%s: clearRfc done for key = %s \n", __FUNCTION__, key.c_str());
          journalData.clearRfc = true;
-         m_dict[key] = journalData;
+         m_dict[key] = std::move(journalData);
       }
    }
    return true;
@@ -128,7 +128,7 @@ bool XBSStoreJournal::resetClearRfc(const string &key)
          if(journalData.clearRfc)
          {
             journalData.clearRfc = false;
-            m_dict[key] = journalData;
+            m_dict[key] = std::move(journalData);
             RDK_LOG (RDK_LOG_TRACE1, LOG_TR69HOSTIF, "%s: reset done for key=%s \n", __FUNCTION__, key.c_str());
             return true;
          }
@@ -255,7 +255,7 @@ string XBSStoreJournal::getBuildTime()
                 string value = line.substr(splitterPos+1, line.length());
                 if(!strcmp(key.c_str(), "BUILD_TIME"))
                 {
-                    buildTime = value;
+                    buildTime = std::move(value);
                     RDK_LOG(RDK_LOG_TRACE1, LOG_TR69HOSTIF, "buildTime = %s\n", buildTime.c_str());
                 }
             }

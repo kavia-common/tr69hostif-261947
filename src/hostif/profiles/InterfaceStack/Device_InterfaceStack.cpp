@@ -630,7 +630,7 @@ int hostif_InterfaceStack::buildLowerLayerInfo (InterfaceStackMap_t &layerInfo)
         if (!ifname.empty ())
         {
             std::pair<std::string, LayerInfo_t> map_element;
-            map_element.first = ifname;
+            map_element.first = std::move(ifname);
             map_element.second.higherLayer = std::string ("");
             map_element.second.lowerLayer = getLowerLayerName<T> (index);
 
@@ -685,7 +685,7 @@ void hostif_InterfaceStack::addBridgeNameLayerInfo(InterfaceStackMap_t &layerInf
 
     if(it != layerInfo.end())
     {
-        it->second.lowerLayer = bridgeLowerLayer;
+        it->second.lowerLayer = std::move(bridgeLowerLayer);
     }
     else
     {
@@ -693,10 +693,10 @@ void hostif_InterfaceStack::addBridgeNameLayerInfo(InterfaceStackMap_t &layerInf
         std::pair<std::string, LayerInfo_t> map_element;
 
         tempLayerInfo.higherLayer = std::string("");
-        tempLayerInfo.lowerLayer = bridgeLowerLayer;
+        tempLayerInfo.lowerLayer = std::move(bridgeLowerLayer);
 
-        map_element.first = ifname;
-        map_element.second = tempLayerInfo;
+        map_element.first = std::move(ifname);
+        map_element.second = std::move(tempLayerInfo);
 
         layerInfo.insert(map_element);
     }
@@ -727,7 +727,7 @@ int hostif_InterfaceStack::addBridgeChildLayerInfo(InterfaceStackMap_t &layerInf
 
     if(it != layerInfo.end())
     {
-        it->second.higherLayer = bridgeHigherLayer;
+        it->second.higherLayer = std::move(bridgeHigherLayer);
     }
     else
     {
@@ -773,11 +773,11 @@ void hostif_InterfaceStack::addBridgeUnmanagedLayerInfo(InterfaceStackMap_t &lay
     LayerInfo_t tempLayerInfo;
     std::pair<std::string, LayerInfo_t> map_element;
 
-    tempLayerInfo.higherLayer = bridgeHigherLayer;
-    tempLayerInfo.lowerLayer = bridgeLowerLayer;
+    tempLayerInfo.higherLayer = std::move(bridgeHigherLayer);
+    tempLayerInfo.lowerLayer = std::move(bridgeLowerLayer);
 
-    map_element.first = ifname;
-    map_element.second = tempLayerInfo;
+    map_element.first = std::move(ifname);
+    map_element.second = std::move(tempLayerInfo);
 
     layerInfo.insert(map_element);
 }
@@ -832,11 +832,11 @@ int hostif_InterfaceStack::buildBridgeTableLayerInfo(InterfaceStackMap_t &layerI
                 // HigherLayer String to be inserted in InterfaceStackMap
                 std::string bridgeElementLayer = DEVICE_BRIDGING_BRIDGE(bridgeNum, portNum);
 
-                if(OK == addBridgeChildLayerInfo(layerInfo, ifname, bridgeElementLayer))
+                if(OK == addBridgeChildLayerInfo(layerInfo, std::move(ifname), bridgeElementLayer))
                 {
                     //If Child Entry is added successfully, then create unmanaged bridges.
                     unmanagedBridgeName.append(bridgeName+"-child");
-                    addBridgeUnmanagedLayerInfo(layerInfo, unmanagedBridgeName, bridgeNameLayer, bridgeElementLayer);
+                    addBridgeUnmanagedLayerInfo(layerInfo, std::move(unmanagedBridgeName), bridgeNameLayer, std::move(bridgeElementLayer));
                 }
             }
         }
@@ -911,7 +911,7 @@ void hostif_InterfaceStack::fillHigherLayersWithIP(InterfaceStackMap_t &layerInf
             {
                 int portNum = interfaceIterator->second;
                 std::string higherLayer = DEVICE_IP_INTERFACE(portNum);
-                layerIterator->second.higherLayer = higherLayer;
+                layerIterator->second.higherLayer = std::move(higherLayer);
             }
         }
     }

@@ -396,14 +396,14 @@ void XRFCStore::initTR181PropertiesFileName()
                 string value = line.substr(splitterPos+1, line.length());
                 if(!strcmp(key.c_str(), TR181_RFC_STORE_KEY))
                 {
-                    m_filename = value;
+                    m_filename = std::move(value);
                     // get rid of quotes, it is quite common with properties files
                     m_filename.erase(remove(m_filename.begin(), m_filename.end(), '\"'), m_filename.end());
                     RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF, "TR181 Properties FileName = %s\n", m_filename.c_str());
                 }
                 else if(!strcmp(key.c_str(), TR181_LOCAL_STORE_KEY))
                 {   
-                    m_local_filename = value;
+                    m_local_filename = std::move(value);
                     // get rid of quotes, it is quite common with properties files
                     m_local_filename.erase(remove(m_local_filename.begin(), m_local_filename.end(), '\"'), m_local_filename.end());
                     RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF, "TR181 Local FileName = %s\n", m_local_filename.c_str());

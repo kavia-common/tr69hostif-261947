@@ -444,7 +444,7 @@ bool XBSStore::clearRfcValues()
         if(xbsJournalInstance->clearRfcAndGetDefaultValue(key, defaultValue))
         {
             RDK_LOG (RDK_LOG_TRACE1, LOG_TR69HOSTIF, "%s: key=%s, defaultValue=%s\n", __FUNCTION__, key.c_str(), defaultValue.c_str());
-            m_dict[key] = defaultValue;
+            m_dict[key] = std::move(defaultValue);
         }
     }
 
@@ -541,7 +541,7 @@ void XBSStore::initBSPropertiesFileName()
                 string value = line.substr(splitterPos+1, line.length());
                 if(!strcmp(key.c_str(), BS_STORE_KEY))
                 {
-                    m_filename = value;
+                    m_filename = std::move(value);
                     RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF, "Bootstrap Properties FileName = %s\n", m_filename.c_str());
                 }
                 else if(!strcmp(key.c_str(), BS_JOURNAL_KEY))
@@ -583,7 +583,7 @@ bool XBSStore::loadBSPropertiesIntoCache()
             if (splitterPos < line.length()) {
                 string key = line.substr(0, splitterPos);
                 string value = line.substr(splitterPos+1, line.length());
-                m_dict[key] = value;
+                m_dict[key] = std::move(value);
             }
         }
         ifs_bsini.close();
