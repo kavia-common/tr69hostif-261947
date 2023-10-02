@@ -493,7 +493,7 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_Manufacturer(HOSTIF_MsgData_t * stM
     if(iarm_ret == IARM_RESULT_SUCCESS)
     {
         try {
-            if(param.buffer && param.bufLen)
+            if(strlen(param.buffer) !=0 && param.bufLen != 0)
             {
                 strncpy((char *)stMsgData->paramValue, param.buffer, param.bufLen);
                 stMsgData->paramValue[param.bufLen+1] = '\0';
@@ -574,7 +574,7 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_ManufacturerOUI(HOSTIF_MsgData_t * 
     {
         try
         {
-            if( param.buffer && param.bufLen) {
+            if( strlen(param.buffer) !=0 && param.bufLen != 0) {
 #ifdef ENABLE_MFR_MFGOUI_HEX_CONVERSION
                 char tmpConv[2]="\0";
                 memset(&(*((char *)stMsgData->paramValue)),0,sizeof((*((char *)stMsgData->paramValue))));
@@ -649,7 +649,7 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_ModelName(HOSTIF_MsgData_t * stMsgD
     {
         try
         {
-            if(param.buffer && param.bufLen) {
+            if(strlen(param.buffer) !=0 && param.bufLen != 0) {
                 strncpy((char *)stMsgData->paramValue, param.buffer, param.bufLen);
                 stMsgData->paramValue[param.bufLen+1] = '\0';
                 stMsgData->paramLen = param.bufLen;
@@ -769,7 +769,7 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_ProductClass(HOSTIF_MsgData_t * stM
     {
         try
         {
-            if( param.buffer && param.bufLen) {
+            if( strlen(param.buffer) !=0 && param.bufLen != 0) {
                 strncpy((char *)stMsgData->paramValue, param.buffer, param.bufLen);
                 stMsgData->paramValue[param.bufLen+1] = '\0';
                 stMsgData->paramLen = param.bufLen;
@@ -1097,7 +1097,7 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_X_COMCAST_COM_STB_MAC(HOSTIF_MsgDat
             RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] IARM_BUS_MFRLIB_API_GetSerializedData returns params: %s with paramlen: %d.\r\n",__FUNCTION__, param.buffer, param.bufLen);
             if(iarm_ret == IARM_RESULT_SUCCESS)
             {
-                if(param.buffer && param.bufLen) {
+                if(strlen(param.buffer) !=0 && param.bufLen != 0) {
                     strncpy((char *)stMsgData->paramValue, param.buffer, param.bufLen);
                     stMsgData->paramValue[param.bufLen+1] = '\0';
                     stMsgData->paramLen = param.bufLen;
@@ -2720,7 +2720,6 @@ int hostIf_DeviceInfo::findLocalPortAvailable()
         }
         else{
             RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s:%d] Socket failed with  \'%s\'..\n", __FUNCTION__, __LINE__, strerror (errno) );
-            close(sockfd);
         }
         port++;
     }
