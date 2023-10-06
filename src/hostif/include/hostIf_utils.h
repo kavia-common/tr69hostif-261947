@@ -135,16 +135,6 @@ std::string getStringValue(HOSTIF_MsgData_t *stMsgData);
 
 void putValue(HOSTIF_MsgData_t *stMsgData, const std::string &value);
 
-/*
- *  Set the flag for ACS connection status
- */
-void set_ACSStatus(bool enabled);
-
-/*
- *  Get the flag for ACS connection status
- */
-bool get_ACSStatus();
-
 bool set_GatewayConnStatus();
 bool get_GatewayConnStatus();
 

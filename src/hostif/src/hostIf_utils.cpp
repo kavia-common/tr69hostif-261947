@@ -42,7 +42,6 @@
 #define INTERFACE_ETH          "eth1"
 #endif
 
-static bool gAcsConnStatus = false;
 static bool gGatewayConnStatus = false;
 #ifndef NEW_HTTP_SERVER_DISABLE
 static bool legacyRFC = false;
@@ -373,17 +372,6 @@ void triggerResetScript()
         break;
     }
 
-}
-
-
-void set_ACSStatus( bool enabled)
-{
-    gAcsConnStatus = enabled;
-}
-
-bool get_ACSStatus()
-{
-    return gAcsConnStatus;
 }
 
 void set_GatewayConnStatus( bool enabled)

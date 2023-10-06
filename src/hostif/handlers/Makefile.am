@@ -42,7 +42,6 @@ AM_CXXFLAGS = -I$(top_srcdir)/src/hostif/include \
 	$(WIFI_PROFILE_FLAG) $(XRDK_SDCARD_PROFILE_FLAG) $(XRDK_EMMC_PROFILE_FLAG) \
         -I=/usr/include/rdk/iarmbus/ \
         -I=/usr/include/rdk/iarmmgrs/sysmgr/ \
-        -I$(PKG_CONFIG_SYSROOT_DIR)/usr/include/rdk/tr69agent/ \
         -I=/usr/include/rdk/ds/ \
         -I=/usr/include/rdk/ds-hal/ \
 	$(XRDK_RF4CE_PROFILE_FLAG) \
