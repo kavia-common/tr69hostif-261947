@@ -532,11 +532,11 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.apac-1.xcal.tv/cgi-bin/S3.cgi"
    },
    "xglobal" : {
-        "Device.Time.NTPServer1" : "time.xfinity.com",
-        "Device.Time.NTPServer2" : "time1.xfinity.com",
-        "Device.Time.NTPServer3" : "time2.xfinity.com",
-        "Device.Time.NTPServer4" : "time3.xfinity.com",
-        "Device.Time.NTPServer5" : "time4.xfinity.com",
+        "Device.Time.NTPServer1" : "global-time.xfinity.com",
+        "Device.Time.NTPServer2" : "global-time1.xfinity.com",
+        "Device.Time.NTPServer3" : "global-time2.xfinity.com",
+        "Device.Time.NTPServer4" : "global-time3.xfinity.com",
+        "Device.Time.NTPServer5" : "global-time4.xfinity.com",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Bootstrap.PartnerName" : "XUMO",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Bootstrap.PartnerProductName" : "XUMO",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DNS64Proxy.Server1" : "",
