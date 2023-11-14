@@ -1612,24 +1612,6 @@
           <string/>
         </syntax>
       </parameter>
-      <parameter base="ParodusDnsTextUrl" access="readWrite" notification="0" maxNotification="2" >
-        <syntax>
-          <string/>
-        </syntax>
-      </parameter>
-      <parameter base="ParodusServerUrl" access="readWrite" notification="0" maxNotification="2" >
-        <syntax>
-          <string/>
-        </syntax>
-      </parameter>
-    </object>
-    <object base="Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DisableMoca." access="readOnly" minEntries="1" maxEntries="1" >
-      <parameter base="Enable" access="readWrite" notification="0" maxNotification="2" >
-        <syntax>
-          <boolean/>
-          <default type="factory" value="false"/>
-        </syntax>
-      </parameter>
     </object>
        <object base="Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.UploadLogsOnUnscheduledReboot." access="readOnly" minEntries="0" maxEntries="1" >
       <parameter base="Disable" access="readWrite" notification="0" maxNotification="2" >
@@ -1752,13 +1734,6 @@
         <syntax>
           <boolean/>
           <default type="factory" value="true"/>
-        </syntax>
-      </parameter>
-    </object>
-    <object base="Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.XUPNP." access="readOnly" minEntries="0" maxEntries="1" >
-      <parameter base="Enable" access="readWrite" notification="0" maxNotification="2" >
-        <syntax>
-          <boolean/>
         </syntax>
       </parameter>
     </object>
