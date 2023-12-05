@@ -516,7 +516,7 @@ unsigned long get_system_manageble_ntp_time()
         RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s] Date : \"%s\".\n",__FUNCTION__, line);
     }
     if (NULL == line ) {
-        RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s] Failed to get date\'%f\' file.\n ", __FUNCTION__, ntp_time_received_file);
+        RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s] Failed to get date from file: \'%s\' file.\n ", __FUNCTION__, ntp_time_received_file);
         fclose(fp);
         return ret;
     }

@@ -99,7 +99,7 @@ GMutex* hostIf_DeviceProcess::initProcpsLock()
  */
 hostIf_DeviceProcess::~hostIf_DeviceProcess()
 {
-    if( NULL == m_libproc_lock )
+    if( NULL != m_libproc_lock )
       g_mutex_free(m_libproc_lock);
 }
 

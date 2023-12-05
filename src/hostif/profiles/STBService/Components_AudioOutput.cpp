@@ -71,7 +71,7 @@ hostIf_STBServiceAudioInterface* hostIf_STBServiceAudioInterface::getInstance(in
     if(ifHash)
     {
         pRet = (hostIf_STBServiceAudioInterface *)g_hash_table_lookup(ifHash,(gpointer) dev_id);
-        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%s:%d]: dev_id=[%d]; pRet=0x%08X\n", __FILE__, __FUNCTION__, __LINE__, dev_id, pRet);
+        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%s:%d]: dev_id=[%d];\n", __FILE__, __FUNCTION__, __LINE__, dev_id);
     }
     else
     {
@@ -1120,7 +1120,7 @@ int hostIf_STBServiceAudioInterface::getX_COMCAST_COM_AudioDB(HOSTIF_MsgData_t *
         snprintf(stMsgData->paramValue, PARAM_LEN, "%f", dbValue);
         stMsgData->paramtype = hostIf_StringType;
         stMsgData->paramLen = strlen(stMsgData->paramValue);
-        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] \n",__FUNCTION__, stMsgData->paramValue);
+        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] : Value: %s \n",__FUNCTION__, stMsgData->paramValue);
         if(bCalledAudioDB && pChanged && strcmp(backupAudioDB, stMsgData->paramValue))
         {
             *pChanged = true;
@@ -1158,7 +1158,7 @@ int hostIf_STBServiceAudioInterface::getX_COMCAST_COM_MinAudioDB(HOSTIF_MsgData_
         snprintf(stMsgData->paramValue, PARAM_LEN, "%f", minDbValue);
         stMsgData->paramtype = hostIf_StringType;
         stMsgData->paramLen = strlen(stMsgData->paramValue);
-        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] \n",__FUNCTION__, stMsgData->paramValue);
+        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] : Value: %s \n",__FUNCTION__, stMsgData->paramValue);
         if(bCalledMinAudioDB && pChanged && strcmp(backupMinAudioDB, stMsgData->paramValue))
         {
             *pChanged = true;
@@ -1195,7 +1195,7 @@ int hostIf_STBServiceAudioInterface::getX_COMCAST_COM_MaxAudioDB(HOSTIF_MsgData_
         snprintf(stMsgData->paramValue, PARAM_LEN, "%f", maxDbValue);
         stMsgData->paramtype = hostIf_StringType;
         stMsgData->paramLen = strlen(stMsgData->paramValue);
-        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] \n",__FUNCTION__, stMsgData->paramValue);
+        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] : Value: %s \n",__FUNCTION__, stMsgData->paramValue);
         if(bCalledMaxAudioDB && pChanged && strcmp(backupMaxAudioDB, stMsgData->paramValue))
         {
             *pChanged = true;
@@ -1232,7 +1232,7 @@ int hostIf_STBServiceAudioInterface::getX_COMCAST_COM_AudioGain(HOSTIF_MsgData_t
         snprintf(stMsgData->paramValue, PARAM_LEN, "%f", gainValue);
         stMsgData->paramtype = hostIf_StringType;
         stMsgData->paramLen = strlen(stMsgData->paramValue);
-        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] \n",__FUNCTION__, stMsgData->paramValue);
+        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] : Value: %s \n",__FUNCTION__, stMsgData->paramValue);
         if(bCalledAudioGain && pChanged && strcmp(backupAudioGain, stMsgData->paramValue))
         {
             *pChanged = true;
@@ -1401,7 +1401,7 @@ int hostIf_STBServiceAudioInterface::getX_COMCAST_COM_DialogEnhancement(HOSTIF_M
         put_int(stMsgData->paramValue, enhancementLevel);
         stMsgData->paramtype = hostIf_UnsignedIntType;
         stMsgData->paramLen = sizeof(unsigned int);
-        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] \n",__FUNCTION__, stMsgData->paramValue);
+        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] : Value: %s \n",__FUNCTION__, stMsgData->paramValue);
         if(bCalledDialogEnhancement && pChanged && (backupDialogEnhancement != get_int(stMsgData->paramValue)))
         {
             *pChanged = true;

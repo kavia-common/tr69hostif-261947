@@ -1955,8 +1955,7 @@ int hostIf_DeviceInfo::get_xOpsDMLogsUploadStatus(HOSTIF_MsgData_t *stMsgData)
     stMsgData->paramValue[0] = 0;
     strncat (stMsgData->paramValue, curLogUploadStatus, TR69HOSTIFMGR_MAX_PARAM_LEN - 1);
 
-    if (curLogUploadStatus)
-        free (curLogUploadStatus);
+    free (curLogUploadStatus);
 
     stMsgData->paramtype = hostIf_StringType;
     stMsgData->paramLen = strlen (stMsgData->paramValue);
@@ -2451,7 +2450,9 @@ int hostIf_DeviceInfo::get_PartnerId_From_Script( string& current_PartnerId )
               }
           }
     }
-    pclose(deviceIdScript);
+    if(deviceIdScript != NULL){
+        pclose(deviceIdScript);
+    }
     return OK;
 }
 
@@ -2861,9 +2862,9 @@ int hostIf_DeviceInfo::set_xOpsReverseSshArgs(HOSTIF_MsgData_t *stMsgData)
             stunnelSSHArgs["stunnelport"] = parsedMap.at("stunnelport");
             RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] Stunnel Args = %s %s %s %s \n",
                     __FUNCTION__, localPort,
-                    parsedMap.at("host"),
-                    parsedMap.at("hostIp"),
-                    parsedMap.at("stunnelport"));
+                    parsedMap.at("host").c_str(),
+                    parsedMap.at("hostIp").c_str(),
+                    parsedMap.at("stunnelport").c_str());
            nonShortsArgs = parsedMap["hostIp"] + " -p " + parsedMap["sshport"];
         }else
         {
@@ -4452,7 +4453,7 @@ int hostIf_DeviceInfo::set_xOpsRPC_Profile(HOSTIF_MsgData_t * stMsgData)
     else
     {
         stMsgData->faultCode = fcInvalidParameterName;
-        RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s] Invalid Parameter Name\n", __FUNCTION__, stMsgData->paramName);
+        RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s] Invalid Parameter Name: %s\n", __FUNCTION__, stMsgData->paramName);
     }
     return OK;
 }

@@ -163,7 +163,7 @@ rbusError_t TR_Dml_GetHandler(rbusHandle_t handle, rbusProperty_t inProperty, rb
         }
         else
         {
-            if (getParamInfoFromDataModel(dataBaseHandle, name, &dmParam) == 0)
+            if (getParamInfoFromDataModel(dataBaseHandle, name, &dmParam) == 0 || dmParam.dataType == NULL )
             {
                 RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s][rbusdml] Invalid Parameter! \n ", __FUNCTION__);
                 rc = RBUS_ERROR_INVALID_INPUT;
@@ -329,7 +329,7 @@ rbusError_t TR_Dml_SetHandler(rbusHandle_t handle, rbusProperty_t inProperty, rb
 
                     if (convertRbus2hostIfDataType(rbusPropType, &inputParamType))
                     {
-                        RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s][rbusdml] Unsupported rbus property type: %d\n", rbusPropType);
+                        RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s][rbusdml] Unsupported rbus property type: %d\n",__FUNCTION__, rbusPropType);
                         rc = RBUS_ERROR_INVALID_INPUT;
                     }
                     else if (inputParamType != param.paramtype)
@@ -353,7 +353,7 @@ rbusError_t TR_Dml_SetHandler(rbusHandle_t handle, rbusProperty_t inProperty, rb
                                 int ivalue = atoi(strValue);
                                 int *iptr = (int *)param.paramValue;
                                 *iptr = ivalue;
-                                RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF, ">> Type: Integer/UnsignedInt, Value = %d\n", param.paramValue);
+                                RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF, ">> Type: Integer/UnsignedInt, Value = %s\n", param.paramValue);
                             }
                             break;
                             case hostIf_UnsignedLongType:

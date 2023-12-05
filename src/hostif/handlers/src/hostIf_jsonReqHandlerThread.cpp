@@ -193,6 +193,10 @@ hostIf_HTTPJsonParse(const unsigned char *message, int length)
 #else
     yajl_handle parser = yajl_alloc(&callbacks, /* &allocFuncs */ NULL, (void *) (&context));
 #endif
+    if(parser == NULL){
+         RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s:%s] Failed to get parse n", __FUNCTION__, __FILE__);
+         return context.list;
+    }
     //yajl_handle parser = yajl_alloc(&callbacks, NULL, NULL);
     stat = yajl_parse(parser, message, length);
     if (stat != yajl_status_ok)
@@ -209,9 +213,8 @@ hostIf_HTTPJsonParse(const unsigned char *message, int length)
             RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s:%s] Failed to parse in yajl_parse_complete()\n", __FUNCTION__, __FILE__);
         }
     }
-    if (parser) {
-        yajl_free(parser);
-    }
+    yajl_free(parser);
+    
     RDK_LOG(RDK_LOG_TRACE1,LOG_TR69HOSTIF,"[%s:%s] Exiting..\n", __FUNCTION__, __FILE__);
     return context.list;
 }

@@ -123,14 +123,14 @@ static void convertAndAssignParamValue (HOSTIF_MsgData_t *param, char *value)
         long lvalue = atol(value);
         long *lptr = (long *)param->paramValue;
         *lptr = lvalue;
-        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF, ">> Type: UnsignedLong, Value = %ul\n", param->paramValue);
+        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF, ">> Type: UnsignedLong, Value = %s\n", param->paramValue);
     }
     break;
     case hostIf_BooleanType:
     {
         bool *bptr = (bool *)param->paramValue;
         *bptr = (0 == strncasecmp(value, "TRUE", 4)|| (isdigit(value[0]) && value[0] != '0' ));
-        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF, ">> Type: Boolean, Value = %d\n", param->paramValue);
+        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF, ">> Type: Boolean, Value = %s\n", param->paramValue);
     }
     break;
     default:
