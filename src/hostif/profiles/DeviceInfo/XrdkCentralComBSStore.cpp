@@ -85,8 +85,12 @@ void XBSStore::getAuthServicePartnerID()
                 WDMP_STATUS status = setRFCParameter("tr69hostif", "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Control.ConfigSetHash", "INVALIDATE", WDMP_STRING);
                 RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "%s: RFC SET to Invalidate Hash status = %d \n", __FUNCTION__, status);
 
+#ifndef WHOAMI_ENABLED
                 status = setRFCParameter("tr69hostif", "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Control.RetrieveNow", "1", WDMP_UINT);
                 RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "%s: RFC SET to retrieveNow status = %d \n", __FUNCTION__, status);
+#else
+                RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "%s: WHOAMI Enabled. Skipping RFC trigger \n", __FUNCTION__);
+#endif
                 break;
             }
         }
