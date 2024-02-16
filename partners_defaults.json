@@ -1,4 +1,12 @@
 {
+   "default_boot" : {
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Bootstrap.XconfUrl" : "",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Bootstrap.XconfRecoveryUrl" : "",
+        "Device.Time.NTPServer1" : "",
+        "Device.Time.NTPServer2" : "",
+        "Device.X_RDK_WebPA_Server.URL" : "",
+        "Device.X_RDK_WebPA_TokenServer.URL" : ""
+   },
    "default" : {
         "Device.Time.NTPServer1" : "time.xfinity.com",
         "Device.Time.NTPServer2" : "time1.xfinity.com",

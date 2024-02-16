@@ -219,8 +219,8 @@ bool XBSStore::loadFromJson()
             return false;
         }
 #else
-        RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s: waiting on partnerId..\n", __FUNCTION__);
-	    return false;
+        RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "%s: Using default_boot configuration as PartnerID is not available at boot.\n", __FUNCTION__);
+        partnerId = "default_boot";
 #endif
     }
 
@@ -306,11 +306,22 @@ bool XBSStore::loadFromJson()
             xbsJournalInstance->rfcUpdateEnd();
         }
 
+        if (partnerId == "default_boot")
+        {
+            RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "%s: List of default_boot parameters configured: \n", __FUNCTION__);
+        }
         while( configObject )
         {
             char *configKey = configObject->string;
             char *configValue = configObject->valuestring;
-            RDK_LOG(RDK_LOG_TRACE1, LOG_TR69HOSTIF,"bootstrap json parser: key=%s value=%s\n",configKey, configValue);
+            if (partnerId == "default_boot")
+            {
+                RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF,"default_boot config: key=%s value=%s\n",configKey, configValue);
+            }
+            else
+            {
+                RDK_LOG(RDK_LOG_TRACE1, LOG_TR69HOSTIF,"bootstrap json parser: key=%s value=%s\n",configKey, configValue);
+            }
             setRawValue(configKey, configValue, HOSTIF_SRC_DEFAULT);
             configObject = configObject->next;
         }
