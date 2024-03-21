@@ -108,7 +108,6 @@ void XBSStore::getAuthServicePartnerID()
                 RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF,"partnerId has changed\n");
                 partnerIdChanged = true;
                 mtx.lock();
-                xbsInstance->resetCacheAndStore();
                 xbsInstance->setRawValue(TR181_PARTNER_ID_KEY, newPartnerId.c_str(), HOSTIF_SRC_DEFAULT);
                 xbsInstance->m_initDone = false;
                 xbsInstance->init();
@@ -215,8 +214,8 @@ bool XBSStore::loadFromJson()
             setRawValue(TR181_PARTNER_ID_KEY, partnerId.c_str(), HOSTIF_SRC_DEFAULT);
         }
         else {
-            RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF, "%s: Failed setting Built-in partnerId. Waiting on partnerId..\n", __FUNCTION__);
-            return false;
+            RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "%s: Using default_boot configuration as Built-in PartnerID is not available at boot.\n", __FUNCTION__);
+            partnerId = "default_boot";
         }
 #else
         RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "%s: Using default_boot configuration as PartnerID is not available at boot.\n", __FUNCTION__);
@@ -505,26 +504,10 @@ faultCode_t  XBSStore::overrideValue(HOSTIF_MsgData_t *stMsgData)
 
     const string &givenValue = getStringValue(stMsgData);
 
-    HostIf_Source_Type_t sourceType;
-    if(stMsgData->requestor == HOSTIF_SRC_WEBPA)
-    {
-        sourceType = HOSTIF_SRC_WEBPA;
-    }
-    else if(stMsgData->requestor == HOSTIF_SRC_RFC && xbsJournalInstance->getJournalSource(stMsgData->paramName) != HOSTIF_SRC_WEBPA)
-    {
-        sourceType = HOSTIF_SRC_RFC;
-    }
-    else
-    {
-        RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF, "Bootstrap override rules not met: [requestor=%d]\n", stMsgData->requestor);
-        mtx.unlock();
-        return fcInternalError;
-    }
-
     if (m_rfcUpdateInProgress)
         xbsJournalInstance->resetClearRfc(stMsgData->paramName);
 
-    if(setRawValue(stMsgData->paramName, givenValue, sourceType))
+    if(setRawValue(stMsgData->paramName, givenValue, stMsgData->requestor))
     {
         stMsgData->faultCode = fcNoFault;
     }
