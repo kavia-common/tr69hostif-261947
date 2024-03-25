@@ -5,7 +5,8 @@
         "Device.Time.NTPServer1" : "",
         "Device.Time.NTPServer2" : "",
         "Device.X_RDK_WebPA_Server.URL" : "",
-        "Device.X_RDK_WebPA_TokenServer.URL" : ""
+        "Device.X_RDK_WebPA_TokenServer.URL" : "",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : ""
    },
    "default" : {
         "Device.Time.NTPServer1" : "time.xfinity.com",
@@ -42,7 +43,8 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : ""
    },
    "comcast" : {
         "Device.Time.NTPServer1" : "time.xfinity.com",
@@ -83,7 +85,8 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-US#es-US"
    },
    "comcast-dev" : {
         "Device.Time.NTPServer1" : "time.xfinity.com",
@@ -123,7 +126,8 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://secure.ssr.coast.xcal.tv/cgi-bin/upload_dump.cgi",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://secure.ssr.coast.xcal.tv/cgi-bin/S3.cgi"
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://secure.ssr.coast.xcal.tv/cgi-bin/S3.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-US#es-US"
    },
    "sky-de" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
@@ -165,7 +169,8 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi"
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "de-DE"
    },
     "sky-italia" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
@@ -207,7 +212,8 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi"
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "it-IT"
     },
     "sky-uk" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
@@ -250,7 +256,8 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi",
-       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ThreadPrioConfig.Enable" : "true"
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ThreadPrioConfig.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-GB"
    },
    "sky-uk-dev" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
@@ -293,7 +300,8 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi",
-       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ThreadPrioConfig.Enable" : "true"
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ThreadPrioConfig.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-GB"
    },
     "sky-deu" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
@@ -333,7 +341,8 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi"
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "de-DE"
    },
    "sky-deu-dev" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
@@ -373,7 +382,8 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi"
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "de-DE"
    },
   "sky-it" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
@@ -413,7 +423,8 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi"
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "it-IT"
    },
    "sky-it-dev" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
@@ -453,7 +464,8 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi"
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "it-IT"
    },
    "foxtel" : {
        "Device.Time.NTPServer1" : "time.streamotion.com.au",
@@ -495,7 +507,8 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.apac-1.xcal.tv/cgi-bin/upload_dump.cgi",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.apac-1.xcal.tv/cgi-bin/S3.cgi"
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.apac-1.xcal.tv/cgi-bin/S3.cgi",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-AU"
    },
    "foxtel-dev" : {
        "Device.Time.NTPServer1" : "time.streamotion.com.au",
@@ -537,7 +550,8 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.apac-1.xcal.tv/cgi-bin/upload_dump.cgi",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.apac-1.xcal.tv/cgi-bin/S3.cgi"
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.apac-1.xcal.tv/cgi-bin/S3.cgi",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-AU"
    },
    "xglobal" : {
         "Device.Time.NTPServer1" : "global-time.xfinity.com",
@@ -576,7 +590,8 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://secure.ssr.coast.xcal.tv/cgi-bin/upload_dump.cgi",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://secure.ssr.coast.xcal.tv/cgi-bin/S3.cgi"
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://secure.ssr.coast.xcal.tv/cgi-bin/S3.cgi",
+	"Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-US#es-US"
    },
    "cox" : {
         "Device.Time.NTPServer1" : "cpentp.services.cox.net",
@@ -614,7 +629,8 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-US#es-US"
    },
    "cox-hospitality" : {
         "Device.Time.NTPServer1" : "cpentp.services.cox.net",
@@ -652,7 +668,8 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-US#es-US"
    },
    "cox-dev" : {
         "Device.Time.NTPServer1" : "cpentp.services.coxlab.net",
@@ -690,7 +707,8 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-US#es-US"
    },
    "cox-qa" : {
         "Device.Time.NTPServer1" : "cpentp.services.cox.net",
@@ -728,7 +746,8 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-US#es-US"
    },
    "MIT" : {
         "Device.Time.NTPServer1" : "time.xfinity.com",
@@ -763,7 +782,8 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-US#es-US"
    },
    "shaw" : {
         "Device.Time.NTPServer1" : "ntp.shawcable.net",
@@ -801,7 +821,8 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi",
+	"Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-CA#fr-CA"
    },
    "shaw-dev" : {
         "Device.Time.NTPServer1" : "ntp.shawcable.net",
@@ -839,7 +860,8 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi",
+	"Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-CA#fr-CA"
    },
    "rogers" : {
         "Device.Time.NTPServer1" : "pool.ntp.net.rogers.com",
@@ -875,7 +897,8 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi",
+	"Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-CA#fr-CA"
    },
    "rogers-dev" : {
         "Device.Time.NTPServer1" : "pool.ntp.net.rogers.com",
@@ -911,7 +934,8 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi",
+	"Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-CA#fr-CA"
    },
    "videotron" : {
         "Device.Time.NTPServer1" : "vl-vi-ntp001.ip.videotron.ca",
@@ -949,7 +973,8 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-CA#fr-CA"
    },
    "charter" : {
         "Device.Time.NTPServer1" : "2.us.pool.ntp.org",
@@ -986,7 +1011,8 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-US#es-US"
    },
    "charter-dev" : {
         "Device.Time.NTPServer1" : "2.us.pool.ntp.org",
@@ -1023,7 +1049,8 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
-        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-US#es-US"
    },
    "mcg" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
@@ -1066,7 +1093,8 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi",
-       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ThreadPrioConfig.Enable" : "true"
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ThreadPrioConfig.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-ZA"
    },
    "mcg-dev" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
@@ -1109,6 +1137,7 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi",
-       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ThreadPrioConfig.Enable" : "true"
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ThreadPrioConfig.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-ZA"
    }
 }
