@@ -119,6 +119,7 @@
 
 #define DEVICEID_SCRIPT_PATH "/lib/rdk/getDeviceId.sh"
 #define SCRIPT_OUTPUT_BUFFER_SIZE 512
+#define ENTRY_WIDTH 64
 
 GHashTable* hostIf_DeviceInfo::ifHash = NULL;
 GHashTable* hostIf_DeviceInfo::m_notifyHash = NULL;
@@ -3167,13 +3168,15 @@ static bool ValidateInput_Arguments(char *input, FILE *tmp_fptr)
     const char *apparmor_profiledir = "/etc/apparmor.d";
     struct dirent *entry=NULL;
     DIR *dir=NULL;
-    char files_name[1024]= {0};
+    char *files_name = NULL;
+    size_t files_name_len = 0;
+    int number_of_profiles = 0;
     char *token=NULL;
     char *subtoken=NULL;
     char *sub_string=NULL;
     char *sp=NULL;
     char *sptr=NULL;
-    char tmp[64]= {0};
+    char tmp[ENTRY_WIDTH]= {0};
     char *arg=NULL;
     if(tmp_fptr == NULL){
         RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"tmp_fptr empty, returning false\n");
@@ -3184,16 +3187,35 @@ static bool ValidateInput_Arguments(char *input, FILE *tmp_fptr)
         RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"Failed to open Apparmor Profile directory\n");
         return FALSE;
     }
-    entry = readdir(dir);
-    memset(files_name,'\0',sizeof(files_name));
-    /* storing Apparmor profile (file) names into files_name which can be used to check with input arguments using strstr() */
-    while(entry != NULL) {
-        strncat(files_name,entry->d_name,strlen(entry->d_name));
-        entry = readdir(dir);
+    while ((entry = readdir(dir)) != NULL) {
+        number_of_profiles++;
     }
     if (closedir(dir) != 0) {
-        RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"Failed to close Apparmor Profile  directory\n");
-        return FALSE;
+        RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF, "Failed to close Apparmor Profile directory\n");
+        return false;
+    }
+    // Allocate the exact required buffer size directly
+    files_name = (char *)malloc(number_of_profiles * ENTRY_WIDTH);
+    if (files_name == NULL) {
+        RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF, "Memory allocation failed\n");
+        return false;
+    }
+    files_name[0] = '\0';  // Ensure the buffer is initially empty
+    dir = opendir(apparmor_profiledir);
+    if (dir == NULL) {
+        RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF, "Failed to open Apparmor Profile directory\n");
+        free(files_name);
+        return false;
+    }
+    // Read the entries and store in the buffer
+    while ((entry = readdir(dir)) != NULL) {
+        strncat(files_name, entry->d_name, ENTRY_WIDTH - 1);
+        files_name_len += strlen(entry->d_name);
+    }
+    if (closedir(dir) != 0) {
+        RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF, "Failed to close Apparmor Profile directory\n");
+        free(files_name);
+        return false;
     }
     /* Read the input arguments and ensure the corresponding profiles exist or not by searching in
      Apparmor profile directory (/etc/apparmor.d/). Returns false if input does not have the
@@ -3201,8 +3223,14 @@ static bool ValidateInput_Arguments(char *input, FILE *tmp_fptr)
     token=strtok_r( input,"#", &sp);
     while(token != NULL) {
         arg=strchr(token,':');
+         if (arg == NULL) {
+            RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF, "Missing ':' in token: %s\n", token);
+            free(files_name);
+            return false;
+        }
         if ( ( (strcmp(arg+1,"disable") != 0) && (strcmp(arg+1,"complain") != 0) && (strcmp(arg+1,"enforce") != 0) ) ) {
             RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"Invalid arguments in the parser:%s\n", token);
+            free(files_name);
             return FALSE;
         }
         strncpy(tmp,token,sizeof(tmp)-1);
@@ -3214,11 +3242,13 @@ static bool ValidateInput_Arguments(char *input, FILE *tmp_fptr)
             }
             else {
                 RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"Invalid arguments %s error found in the parser\n", subtoken);
+                free(files_name);
                 return FALSE;
             }
         }
         token=strtok_r(NULL,"#",&sp);
     }
+    free(files_name);
     return TRUE;
 }
 
