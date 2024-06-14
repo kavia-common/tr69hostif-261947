@@ -357,7 +357,7 @@ faultCode_t  XRFCStore::setValue(HOSTIF_MsgData_t *stMsgData)
 
         if(strlen(currentValue.c_str()) > 0)
         {
-            if(!strcasecmp(currentValue.c_str(), givenValue.c_str()))
+            if(!strcmp(currentValue.c_str(), givenValue.c_str()))
             {
                 RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF, "Property value exists, don't have to overwrite\n");
                 return fcNoFault;

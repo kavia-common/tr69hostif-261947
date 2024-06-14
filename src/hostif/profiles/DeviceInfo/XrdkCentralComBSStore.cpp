@@ -381,7 +381,7 @@ bool XBSStore::setRawValue(const string &key, const string &value, HostIf_Source
 
         if(strlen(currentValue.c_str()) > 0)
         {
-            if(!strcasecmp(currentValue.c_str(), value.c_str()))
+            if(!strcmp(currentValue.c_str(), value.c_str()))
             {
                 RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF, "Property value exists, don't have to overwrite\n");
                 if(sourceType != xbsJournalInstance->getJournalSource(key))
