@@ -256,7 +256,7 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi",
-       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ThreadPrioConfig.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ThreadPrioConfig.Enable" : "false",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-GB"
    },
    "sky-uk-dev" : {
@@ -300,7 +300,7 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi",
-       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ThreadPrioConfig.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ThreadPrioConfig.Enable" : "false",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-GB"
    },
     "sky-deu" : {
@@ -1093,7 +1093,7 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi",
-       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ThreadPrioConfig.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ThreadPrioConfig.Enable" : "false",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-ZA"
    },
    "mcg-dev" : {
@@ -1137,7 +1137,7 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi",
-       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ThreadPrioConfig.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.ThreadPrioConfig.Enable" : "false",
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DefaultSupportedLocales" : "en-ZA"
    }
 }
