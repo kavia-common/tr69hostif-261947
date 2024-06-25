@@ -1918,16 +1918,26 @@ void hostIf_DeviceInfoRdk_xBT::registerUpdateCallback(updateCallback cb)
 
 void hostIf_DeviceInfoRdk_xBT::checkForUpdates()
 {
+    int isRegistered = 0;
+    IARM_Result_t retCode = IARM_RESULT_SUCCESS;
     LOG_ENTRY_EXIT;
 
     if (mUpdateCallback == 0)
         return;
 
+    retCode = IARM_Bus_IsConnected("BTRMgrBus", &isRegistered);
+    if (retCode != IARM_RESULT_SUCCESS || isRegistered == 0 ) {
+        RDK_LOG(RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s]xBlueTooth: BTRMgrBus not registered with IARM ret_code = %d isRegistered = %d\n", __FUNCTION__,retCode,isRegistered);
+        return;
+    }
+
     std::lock_guard<std::mutex> lg(m);
 
-    fetch_Bluetooth_DiscoveredDevicesList ();
-    fetch_Bluetooth_PairedDevicesList ();
-    fetch_Bluetooth_ConnectedDevicesList ();
+    if (isRegistered) {
+        fetch_Bluetooth_DiscoveredDevicesList ();
+        fetch_Bluetooth_PairedDevicesList ();
+        fetch_Bluetooth_ConnectedDevicesList ();
+    }
 }
 
 #ifdef BLE_TILE_PROFILE
