@@ -42,6 +42,7 @@
 #define FW_DWN_FILE_PATH "/opt/fwdnldstatus.txt"
 #define TEMP_FW_DWN_FILE_PATH "/opt/fwdnldstatus_tmp.txt"
 #define JSONRPC_URL    "http://127.0.0.1:9998/jsonrpc"
+#define PRIVACYMODES_FILE_PATH "/opt/.t2privacymodes/privacymodes.txt"
 
 #define BUFF_MAC 18
 #define BUFF_MIN_16 16

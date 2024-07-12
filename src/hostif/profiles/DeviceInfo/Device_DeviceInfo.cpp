@@ -92,7 +92,6 @@
 #if USE_HWSELFTEST_PROFILE
 #include "DeviceInfo_hwHealthTest.h"
 #endif
-
 #include "hostIf_NotificationHandler.h"
 #include "safec_lib.h"
 
@@ -2730,6 +2729,25 @@ int hostIf_DeviceInfo::findLocalPortAvailable()
 int hostIf_DeviceInfo::set_xOpsReverseSshTrigger(HOSTIF_MsgData_t *stMsgData)
 {
     RDK_LOG(RDK_LOG_TRACE1,LOG_TR69HOSTIF,"[%s] Entering... \n",__FUNCTION__);
+#ifdef PRIVACYMODES_CONTROL
+    string line;
+    char privmode[15] = {'\0'};
+    ifstream inFs(PRIVACYMODES_FILE_PATH);
+    if(inFs.is_open()){
+        if(getline (inFs,line)){
+            if(!line.empty()) {
+                RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"%s: PrivacyMode is %s\n", __FUNCTION__, line.c_str());
+                snprintf(privmode, 15, "%s", line.c_str());
+                if(strcmp(privmode, "DO_NOT_SHARE") == 0){
+                     RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"%s: Revssh is disabled\n", __FUNCTION__);
+                     inFs.close();
+                     return NOK;
+                }
+            }
+        }
+        inFs.close();
+    }
+#endif
     string inputStr(stMsgData->paramValue);
     const string startShorts = "start shorts";
     bool trigger = strncmp(inputStr.c_str(),"start",strlen("start")) == 0;
