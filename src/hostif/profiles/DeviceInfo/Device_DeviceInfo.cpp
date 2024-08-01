@@ -2353,6 +2353,8 @@ int hostIf_DeviceInfo::set_Device_DeviceInfo_X_RDKCENTRAL_COM_Syndication_Partne
                     curl_slist_free_all(list);
                     return NOK;
                 }
+		curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, 5);
+                curl_easy_setopt(curl, CURLOPT_TIMEOUT, 10);
 
                 CURLcode res = curl_easy_perform(curl);
 
@@ -3677,6 +3679,8 @@ int hostIf_DeviceInfo::get_xRDKCentralComRFCAccountId(HOSTIF_MsgData_t *stMsgDat
             curl_slist_free_all(list);
             return NOK;
         }
+	curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, 5);
+        curl_easy_setopt(curl, CURLOPT_TIMEOUT, 10);
 
         CURLcode res = curl_easy_perform(curl);
         long http_code = 0;
@@ -4807,6 +4811,8 @@ int hostIf_DeviceInfo::get_X_RDKCENTRAL_COM_experience( HOSTIF_MsgData_t *stMsgD
             curl_slist_free_all(list);
             return NOK;
         }
+	curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, 5);
+        curl_easy_setopt(curl, CURLOPT_TIMEOUT, 10);
 
         CURLcode res = curl_easy_perform(curl);
 
