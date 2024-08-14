@@ -63,6 +63,7 @@
 #include "Device_DeviceInfo.h"
 #include "hostIf_utils.h"
 #include "pwrMgr.h"
+#include "rbus.h"
 #include <curl/curl.h>
 
 #include "dsTypes.h"
@@ -76,7 +77,7 @@
 #endif
 
 #ifdef USE_REMOTE_DEBUGGER
-#include "rrdIarm.h"
+#include "rrdInterface.h"
 #endif
 
 #ifdef YOCTO_BUILD
@@ -124,6 +125,7 @@ GHashTable* hostIf_DeviceInfo::ifHash = NULL;
 GHashTable* hostIf_DeviceInfo::m_notifyHash = NULL;
 GMutex* hostIf_DeviceInfo::m_mutex = NULL;
 
+extern rbusHandle_t rbusHandle;
 void *ResetFunc(void *);
 
 
@@ -3757,17 +3759,43 @@ int hostIf_DeviceInfo::set_Device_DeviceInfo_X_RDKCENTRAL_COM_RDKRemoteDebuggerI
 
     strncpy(issueStr, stMsgData->paramValue, len);
     RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Issue string Value is %s \n",__FUNCTION__, issueStr);
-    RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] CAlling IARM_Bus_BroadcastEvent %s %d for %s \n",__FUNCTION__, IARM_BUS_RDK_REMOTE_DEBUGGER_NAME, IARM_BUS_RDK_REMOTE_DEBUGGER_ISSUETYPE, issueStr);
-    if (IARM_Bus_BroadcastEvent(IARM_BUS_RDK_REMOTE_DEBUGGER_NAME, (IARM_EventId_t) IARM_BUS_RDK_REMOTE_DEBUGGER_ISSUETYPE, (void *) issueStr, len) == IARM_RESULT_SUCCESS)
+    rbusError_t rc = RBUS_ERROR_BUS_ERROR;
+    rbusValue_t value, preValue, byVal;
+    rbusEvent_t event = {0};
+    rbusObject_t data;
+
+    rbusValue_Init(&value);
+    rbusValue_Init(&preValue);
+    rbusValue_Init(&byVal);
+    rbusValue_SetString(byVal, "tr69hostif");
+    rbusValue_SetString(value, issueStr);
+    rbusValue_SetString(preValue, stMsgData->paramValue);
+    rbusObject_Init(&data, NULL);
+    rbusObject_SetValue(data, "value", value);
+    rbusObject_SetValue(data, "oldValue", preValue);
+    rbusObject_SetValue(data, "by", byVal);
+
+
+    event.name = RRD_SET_ISSUE_EVENT;
+    event.data = data;
+    event.type = RBUS_EVENT_VALUE_CHANGED;
+
+    rc = rbusEvent_Publish(rbusHandle, &event);
+    if ((rc != RBUS_ERROR_SUCCESS) && (rc != RBUS_ERROR_NOSUBSCRIBERS))
     {
-        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] SUCCESS: RDK Remote Debugger IARM BroadcastEvent\n",__FUNCTION__);
-        retVal = OK;
+        RDK_LOG(RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s:%d]: RBUS Publish event failed for %s with return : %d !!! \n ", __FUNCTION__, __LINE__, RRD_SET_ISSUE_EVENT, rc);
+        retVal = NOK;
     }
     else
     {
-        RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] FAILED: RDK Remote Debugger IARM BroadcastEvent \n",__FUNCTION__);
-        retVal = NOK;
+        RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF, "[%s:%d]: RBUS Publish event success for %s !!! \n ", __FUNCTION__, __LINE__, RRD_SET_ISSUE_EVENT);
+        retVal = OK;
     }
+
+    rbusValue_Release(value);
+    rbusValue_Release(preValue);
+    rbusValue_Release(byVal);
+    rbusObject_Release(data);
     free(issueStr);
     RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Exiting... \n",__FUNCTION__);
 
@@ -3794,17 +3822,42 @@ int hostIf_DeviceInfo::set_Device_DeviceInfo_X_RDKCENTRAL_COM_RDKRemoteDebuggerW
 
     strncpy(issueStr, stMsgData->paramValue, len);
     RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Issue string Value is %s \n",__FUNCTION__, issueStr);
-    RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Calling IARM_Bus_BroadcastEvent %s %d for %s \n",__FUNCTION__, IARM_BUS_RDK_REMOTE_DEBUGGER_NAME, IARM_BUS_RDK_REMOTE_DEBUGGER_WEBCFGDATA, issueStr);
-    if (IARM_Bus_BroadcastEvent(IARM_BUS_RDK_REMOTE_DEBUGGER_NAME, (IARM_EventId_t) IARM_BUS_RDK_REMOTE_DEBUGGER_WEBCFGDATA, (void *) issueStr, len) == IARM_RESULT_SUCCESS)
+    rbusError_t rc = RBUS_ERROR_BUS_ERROR;
+    rbusValue_t value, preValue, byVal;
+    rbusEvent_t event = {0};
+    rbusObject_t data;
+
+    rbusValue_Init(&value);
+    rbusValue_Init(&preValue);
+    rbusValue_Init(&byVal);
+    rbusValue_SetString(byVal, "tr69hostif");
+    rbusValue_SetString(value, issueStr);
+    rbusValue_SetString(preValue, stMsgData->paramValue);
+    rbusObject_Init(&data, NULL);
+    rbusObject_SetValue(data, "value", value);
+    rbusObject_SetValue(data, "oldValue", preValue);
+    rbusObject_SetValue(data, "by", byVal);
+
+    event.name = RRD_WEBCFG_ISSUE_EVENT;
+    event.data = data;
+    event.type = RBUS_EVENT_VALUE_CHANGED;
+
+    rc = rbusEvent_Publish(rbusHandle, &event);
+    if ((rc != RBUS_ERROR_SUCCESS) && (rc != RBUS_ERROR_NOSUBSCRIBERS))
     {
-        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] SUCCESS: RDK Remote Debugger IARM BroadcastEvent\n",__FUNCTION__);
-        retVal = OK;
+        RDK_LOG(RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s:%d]: RBUS Publish event failed for %s with return : %d !!! \n ", __FUNCTION__, __LINE__, RRD_WEBCFG_ISSUE_EVENT, rc);
+        retVal = NOK;
     }
     else
     {
-        RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] FAILED: RDK Remote Debugger IARM BroadcastEvent \n",__FUNCTION__);
-        retVal = NOK;
+        RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF, "[%s:%d]: RBUS Publish event success for %s !!! \n ", __FUNCTION__, __LINE__, RRD_WEBCFG_ISSUE_EVENT);
+        retVal = OK;
     }
+
+    rbusValue_Release(value);
+    rbusValue_Release(preValue);
+    rbusValue_Release(byVal);
+    rbusObject_Release(data);
     free(issueStr);
     RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Exiting... \n",__FUNCTION__);
 

@@ -63,7 +63,7 @@ static const char *EXCLUDE_PARAMLIST[] = { "Device.X_RDKCENTRAL-COM_T2.ReportPro
 #define EXCLUDE_LIST_SIZE (sizeof((EXCLUDE_PARAMLIST))/sizeof((EXCLUDE_PARAMLIST)[0]))
 
 rbusError_t TR_Dml_GetHandler(rbusHandle_t handle, rbusProperty_t property, rbusGetHandlerOptions_t* opts);
-static rbusHandle_t rbusHandle = NULL;
+rbusHandle_t rbusHandle = NULL;
 
 static bool isInExclusionList(const char* param) {
     int i = 0 ;
