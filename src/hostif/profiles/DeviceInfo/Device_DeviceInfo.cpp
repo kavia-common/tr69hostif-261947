@@ -2731,27 +2731,130 @@ int hostIf_DeviceInfo::findLocalPortAvailable()
     return -1;
 }
 
+//This is a placeholder function that has been copied from RDK-49540 in RDK-E
+//Please delete this reference when we are bringing RDK-49540 changes to RDK-V
+#ifdef PRIVACYMODES_CONTROL
+size_t static writeCurlResponse_privacy(void *ptr, size_t size, size_t nmemb, string stream)
+{
+    size_t realsize = size * nmemb;
+    string temp(static_cast<const char*>(ptr), realsize);
+    stream.append(temp);
+    return realsize;
+}
+
+string getJsonRPCData(std::string postData)
+{
+    std::string tokenheader;
+    string response;
+	
+    CURL *curl = curl_easy_init();
+    if(curl)
+    {
+        std::string sToken = get_security_token();
+	tokenheader = "Authorization: Bearer " + sToken;
+
+	struct curl_slist *list = NULL;
+	list = curl_slist_append(list, tokenheader.c_str());
+        list = curl_slist_append(list, "Content-Type: application/json");
+
+        if(curl_easy_setopt(curl, CURLOPT_HTTPHEADER, list) != CURLE_OK){
+            RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s:%d curl setup failed for CURLOPT_HTTPHEADER\n", __FUNCTION__, __LINE__);
+            curl_easy_cleanup(curl);
+            curl_slist_free_all(list);
+            return response;
+        }
+        if(curl_easy_setopt(curl, CURLOPT_POST, 1L) != CURLE_OK){
+            RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s:%d curl setup failed for CURLOPT_POST\n", __FUNCTION__, __LINE__);
+            curl_easy_cleanup(curl);
+            curl_slist_free_all(list);
+            return response;
+        }
+        if(curl_easy_setopt(curl, CURLOPT_POSTFIELDS, postData.c_str()) != CURLE_OK){
+            RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s:%d curl setup failed for CURLOPT_POSTFIELDS\n", __FUNCTION__, __LINE__);
+            curl_easy_cleanup(curl);
+            curl_slist_free_all(list);
+            return response;
+        }
+        if(curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, writeCurlResponse_privacy) != CURLE_OK){
+            RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s:%d curl setup failed for CURLOPT_WRITEFUNCTION\n", __FUNCTION__, __LINE__);
+            curl_easy_cleanup(curl);
+            curl_slist_free_all(list);
+            return response;
+        }
+        if(curl_easy_setopt(curl, CURLOPT_WRITEDATA, &response) != CURLE_OK){
+            RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s:%d curl setup failed for CURLOPT_WRITEDATA\n", __FUNCTION__, __LINE__);
+            curl_easy_cleanup(curl);
+            curl_slist_free_all(list);
+            return response;
+        }
+        if(curl_easy_setopt(curl, CURLOPT_URL, JSONRPC_URL) != CURLE_OK){
+            RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s:%d: curl setup failed for CURLOPT_URL\n", __FUNCTION__, __LINE__);
+            curl_easy_cleanup(curl);
+            curl_slist_free_all(list);
+            return response;
+        }
+        if(curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, 5) != CURLE_OK){
+            RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s:%d: curl setup failed for CURLOPT_CONNECTTIMEOUT\n", __FUNCTION__, __LINE__);
+            curl_easy_cleanup(curl);
+            curl_slist_free_all(list);
+            return response;
+        }
+        if(curl_easy_setopt(curl, CURLOPT_TIMEOUT, 10) != CURLE_OK){
+            RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s:%d: curl setup failed for CURLOPT_TIMEOUT\n", __FUNCTION__, __LINE__);
+            curl_easy_cleanup(curl);
+            curl_slist_free_all(list);
+            return response;
+        }
+
+        CURLcode res = curl_easy_perform(curl);
+        long http_code = 0;
+        curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &http_code);
+        RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF, "%s: curl response : %d http response code: %ld\n", __FUNCTION__, res, http_code);
+        curl_easy_cleanup(curl);
+        curl_slist_free_all(list);
+
+        return response;
+    }
+    else
+    {
+        RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s: curl init failed\n", __FUNCTION__);
+        return response;
+    }
+}
+#endif
+
 int hostIf_DeviceInfo::set_xOpsReverseSshTrigger(HOSTIF_MsgData_t *stMsgData)
 {
     RDK_LOG(RDK_LOG_TRACE1,LOG_TR69HOSTIF,"[%s] Entering... \n",__FUNCTION__);
 #ifdef PRIVACYMODES_CONTROL
-    string line;
-    char privmode[15] = {'\0'};
-    ifstream inFs(PRIVACYMODES_FILE_PATH);
-    if(inFs.is_open()){
-        if(getline (inFs,line)){
-            if(!line.empty()) {
-                RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"%s: PrivacyMode is %s\n", __FUNCTION__, line.c_str());
-                snprintf(privmode, 15, "%s", line.c_str());
-                if(strcmp(privmode, "DO_NOT_SHARE") == 0){
-                     RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"%s: Revssh is disabled\n", __FUNCTION__);
-                     inFs.close();
-                     return NOK;
+    string privacyModeValue; 
+    string queryJsonPrivacy = "{\"jsonrpc\":\"2.0\",\"id\":\"3\",\"method\": \"org.rdk.System.getPrivacyMode\" }";
+    string response = getJsonRPCData(queryJsonPrivacy);
+    //string response = '{"jsonrpc":"2.0","id":3,"result":{"privacyMode":"SHARE","success":true}}';
+    if(response.c_str())
+    {
+        cJSON* root = cJSON_Parse(response.c_str());
+        if(root)
+        {
+            cJSON* jsonObj = cJSON_GetObjectItem(root, "result");
+            if (jsonObj){
+                cJSON* privacyMode = cJSON_GetObjectItem(jsonObj, "privacyMode");
+                if(privacyMode){
+                    privacyModeValue = privacyMode->valuestring;
+                    RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"%s: PrivacyMode is %s\n", __FUNCTION__, privacyModeValue.c_str());
+                    if (privacyModeValue.compare("DO_NOT_SHARE") == 0){
+                        RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"%s: Revssh is disabled\n", __FUNCTION__);
+                        cJSON_Delete(root);
+                        return NOK;
+                    }
                 }
             }
+            cJSON_Delete(root);
         }
-        inFs.close();
-    }
+        else{
+            RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"%s: Response from the rdkservices is not valid \n", __FUNCTION__);
+        }
+    }  
 #endif
     string inputStr(stMsgData->paramValue);
     const string startShorts = "start shorts";
