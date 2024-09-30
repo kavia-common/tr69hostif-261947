@@ -21,6 +21,7 @@ Description=Webpa parodus Daemon
 After=update-device-details.service update-reboot-info.service
 ConditionPathExistsGlob=/tmp/addressaquired_ipv*
 ConditionPathExists=/tmp/route_available
+ConditionPathExists=/opt/bspcomplete.ini
 
 [Service]
 SyslogIdentifier="parodus"

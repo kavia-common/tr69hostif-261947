@@ -29,6 +29,8 @@
 #include "rfcapi.h"
 #include <sys/stat.h>
 #include <sys/types.h>
+#include <sys/inotify.h>
+ #include <libgen.h>       // For dirname()
 #define BS_STORE_KEY "BS_STORE_FILENAME"
 #define BS_JOURNAL_KEY "BS_JOURNAL_FILENAME"
 #define RFC_PROPERTIES_FILE "/etc/rfc.properties"
@@ -38,6 +40,10 @@
 #define BS_CLEAR_DB_START "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Bootstrap.Control.ClearDB"
 #define BS_CLEAR_DB_END "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Bootstrap.Control.ClearDBEnd"
 #define RFC_SERVICE_LOCK "/tmp/.rfcServiceLock"
+#define BSP_COMPLETE "/opt/bspcomplete.ini"
+#define BSP_COMPLETE_TMP "/tmp/bspcomplete"
+#define RFC_DIRECTORY "/opt/RFC"
+#define AUTH_SERVICE_PARODUS_RESTART "/tmp/authservice_parodus_restart"
 
 #define CURL_EASY_SETOPT(CURL , CURLoption , Value)\
     if (curl_easy_setopt(CURL , CURLoption , Value) != CURLE_OK ) {\
@@ -62,67 +68,216 @@ size_t static writeCurlResponse(void *ptr, size_t size, size_t nmemb, string str
     stream.append(temp);
     return realsize;
 }
+
+// Function to check if a directory or file exists
+bool static fileExists(const std::string &path) {
+    struct stat info;
+    return (stat(path.c_str(), &info) == 0);
+}
+
+ // Function to extract the parent directory
+std::string static getParentDirectory(const std::string& path) {
+    char pathCopy[PATH_MAX];
+    strncpy(pathCopy, path.c_str(), sizeof(pathCopy));
+    pathCopy[sizeof(pathCopy) - 1] = '\0';
+    return std::string(dirname(pathCopy));
+}
+
+// Function to create a new file
+void createFile(const char* path) {
+    std::ofstream ofs(path);  // This creates the file if it doesn't exist, or truncates if it does
+    if (ofs) {
+        RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF,"File created at: %s\n", path);
+    } else {
+        RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF,"Error creating file at: %s\n", path);
+    }
+}
+
+// Function to create a directory
+bool createDirectory(const char* path) {
+   // 0755 permissions: rwxr-xr-x (user: read/write/execute, group: read/execute, others: read/execute)
+   if (mkdir(path, 0755) == 0) {
+       RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF,"Directory created: %s\n", path);
+       return true;
+   } else {
+       RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF,"Error creating directory\n");
+       return false;
+   }
+}
+
+bool createBspCompleteFiles()
+{
+    // Check if the RFC directory exists, if not, create it
+    if (!fileExists(RFC_DIRECTORY)) {
+        RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF,"Directory %s does not exist. Creating it...\n", RFC_DIRECTORY);
+        if (!createDirectory(RFC_DIRECTORY)) {
+            return false;  // Exit if we fail to create the directory
+        }
+    } else {
+        RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF,"Directory %s already exists.\n", RFC_DIRECTORY);
+    }
+
+    createFile(BSP_COMPLETE);
+    createFile(BSP_COMPLETE_TMP);
+    return true;
+}
+
 void XBSStore::getAuthServicePartnerID()
 {
-    bool partnerIdChanged = false;
-    auto sec = chrono::seconds(1);
+    const std::string partnerIdPath = "/opt/www/authService/partnerId3.dat";
 
-    while(!m_stopped)
-    {
-        if ( partnerIdChanged )
-        {
-            ifstream f(RFC_SERVICE_LOCK);
-            if (f.good())
-            {
-                RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "%s: RFC service in progress. Retry after 30 sec\n", __FUNCTION__);
-                unique_lock<mutex> lck(mtx_stopped);
-                cv.wait_for(lck, 30*sec, [] {return m_stopped;});
-                continue;
-            }
-            else
-            {
-                //Invalidate RFC hash and retrigger so we can apply RFC overrides to the new partner configuration
-                WDMP_STATUS status = setRFCParameter("tr69hostif", "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Control.ConfigSetHash", "INVALIDATE", WDMP_STRING);
-                RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "%s: RFC SET to Invalidate Hash status = %d \n", __FUNCTION__, status);
+    // Initialize inotify
+    int inotifyFd = inotify_init();
+    if (inotifyFd == -1) {
+        RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s Failed to initialize inotify: %s\n", __FUNCTION__, strerror(errno));
+        return;
+    }
 
-#ifndef WHOAMI_ENABLED
-                status = setRFCParameter("tr69hostif", "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Control.RetrieveNow", "1", WDMP_UINT);
-                RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "%s: RFC SET to retrieveNow status = %d \n", __FUNCTION__, status);
-#else
-                RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "%s: WHOAMI Enabled. Skipping RFC trigger \n", __FUNCTION__);
-#endif
-                break;
-            }
-        }
+    // Extracting the parent directories dynamically
+    std::string filePath = partnerIdPath;
+    std::string authServiceDir = getParentDirectory(filePath);  // "/opt/www/authService"
+    std::string wwwDir = getParentDirectory(authServiceDir);    // "/opt/www"
+    std::string parentDir = getParentDirectory(wwwDir);         // "/opt"
+    std::string targetFile = filePath.substr(filePath.find_last_of('/') + 1);  // "partnerId3.dat"
 
-        string newPartnerId = "";
+    // Add a watch on /opt for directory creation
+    int wd = inotify_add_watch(inotifyFd, parentDir.c_str(), IN_CREATE);
+    if (wd == -1) {
+        RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s Failed to add watch on %s: %s\n", __FUNCTION__, parentDir.c_str(), strerror(errno));
+        close(inotifyFd);
+        return;
+    }
 
-	int ret = hostIf_DeviceInfo::get_PartnerId_From_Script(newPartnerId);
-	RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF,"%s PartnerID = %s get_PartnerId_From_Script returned %d \n", __FUNCTION__,newPartnerId.c_str(), ret);
+    const size_t eventBufSize = sizeof(struct inotify_event) + NAME_MAX + 1;
+    char eventBuf[eventBufSize];
 
-        if(ret == OK && newPartnerId.length() > 0)
-        {
-            string storedPartnerId = xbsInstance->getRawValue(TR181_PARTNER_ID_KEY);
-            if (newPartnerId.compare(storedPartnerId) != 0)
-            {
-                RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF,"partnerId has changed\n");
-                partnerIdChanged = true;
-                mtx.lock();
-                xbsInstance->setRawValue(TR181_PARTNER_ID_KEY, newPartnerId.c_str(), HOSTIF_SRC_DEFAULT);
-                xbsInstance->m_initDone = false;
-                xbsInstance->init();
-                mtx.unlock();
-            }
-            else
-                break;
-        }
-        else
-        {
-            RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "%s: partnerId not found. Retry after 30 sec\n", __FUNCTION__);
-            unique_lock<mutex> lck(mtx_stopped);
-            cv.wait_for(lck, 30*sec, [] {return m_stopped;});
+    bool foundWWW = fileExists(wwwDir);
+    bool foundAuthService = fileExists(authServiceDir);
+    bool partnerIdWatchAdded = false;  // Track if we already added the partnerId3.dat watch
+
+    // Check if partnerId3.dat already exists before starting
+    if (foundWWW && foundAuthService && fileExists(filePath)) {
+        RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "%s File %s already exists. Monitoring for modifications...\n", __FUNCTION__, targetFile.c_str());
+        wd = inotify_add_watch(inotifyFd, filePath.c_str(), IN_CLOSE_WRITE);
+        partnerIdWatchAdded = true;
+
+        // Check if the BSP_COMPLETE file exists
+        if (!fileExists(BSP_COMPLETE)) {
+            RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF,"%s File %s does not exist...creating it...\n", __FUNCTION__, BSP_COMPLETE);
+            createBspCompleteFiles();
         }
     }
+
+    // Check for existing directories at the start
+    if (foundWWW && !partnerIdWatchAdded) {
+        RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "%s Directory %s already exists.\n", __FUNCTION__, wwwDir.c_str());
+
+        if (foundAuthService) {
+            RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "Directory %s already exists.\n", authServiceDir.c_str());
+            wd = inotify_add_watch(inotifyFd, authServiceDir.c_str(), IN_CREATE | IN_CLOSE_WRITE);
+            RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF, "Now monitoring %s for partnerId3.dat creation and modifications...\n", authServiceDir.c_str());
+        } else {
+            // Add a watch on /opt/www to monitor for authService creation
+            wd = inotify_add_watch(inotifyFd, wwwDir.c_str(), IN_CREATE);
+            RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "Now monitoring %s for authService directory creation...\n", wwwDir.c_str());
+        }
+    }
+
+    while (true) {
+        ssize_t numRead = read(inotifyFd, eventBuf, eventBufSize);
+        if (numRead == -1) {
+            RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "Failed to read events: %s\n", strerror(errno));
+            break;
+        }
+
+        bool partnerFileUpdated = false;
+        for (char *ptr = eventBuf; ptr < eventBuf + numRead;) {
+            struct inotify_event *event = (struct inotify_event *)ptr;
+
+            // If www is created
+            if (!foundWWW && (event->mask & IN_CREATE) && (event->mask & IN_ISDIR) && strcmp(event->name, "www") == 0) {
+                foundWWW = true;
+                RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "Directory %s created!\n", wwwDir.c_str());
+
+                // Immediately check if authService already exists
+                foundAuthService = fileExists(authServiceDir);
+                if (foundAuthService) {
+                    RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "Directory %s already exists.\n", authServiceDir.c_str());
+                    wd = inotify_add_watch(inotifyFd, authServiceDir.c_str(), IN_CREATE | IN_CLOSE_WRITE);
+                    RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF, "Now monitoring %s for partnerId3.dat creation and modifications...\n", authServiceDir.c_str());
+                } else {
+                    // Add a new watch for /opt/www/authService creation
+                    wd = inotify_add_watch(inotifyFd, wwwDir.c_str(), IN_CREATE);
+                    RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "Now monitoring %s for authService directory creation...\n", wwwDir.c_str());
+                }
+            }
+
+            // If authService is created
+            else if (foundWWW && !foundAuthService && (event->mask & IN_CREATE) && (event->mask & IN_ISDIR) && strcmp(event->name, "authService") == 0) {
+                foundAuthService = true;
+                RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "Directory %s created!\n", authServiceDir.c_str());
+
+                // Add a new watch for partnerId3.dat
+                wd = inotify_add_watch(inotifyFd, authServiceDir.c_str(), IN_CREATE | IN_CLOSE_WRITE);
+                RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF, "Now monitoring %s for partnerId3.dat creation and modifications...\n", authServiceDir.c_str());
+            }
+
+            // If partnerId3.dat is created
+            else if (foundAuthService && !partnerIdWatchAdded && (event->mask & IN_CREATE) && strcmp(event->name, targetFile.c_str()) == 0) {
+                RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "%s File %s created!\n", __FUNCTION__, event->name);
+                partnerIdWatchAdded = true;
+                partnerFileUpdated = true;
+
+                // Monitor the file for close after writing
+                int fileWd = inotify_add_watch(inotifyFd, filePath.c_str(), IN_CLOSE_WRITE);
+                RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF, "Now monitoring %s for modifications...\n", filePath.c_str());
+                break;
+            }
+
+            // If partnerId3.dat is modified
+            else if (foundAuthService && partnerIdWatchAdded && (event->mask & IN_CLOSE_WRITE)) {
+                RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "%s File %s is modified!\n", __FUNCTION__, targetFile.c_str());
+                partnerFileUpdated = true;
+                break;
+            }
+
+            ptr += sizeof(struct inotify_event) + event->len;
+        }
+        if (partnerFileUpdated == true) {
+            string newPartnerId = "";
+            int ret = hostIf_DeviceInfo::get_PartnerId_From_Script(newPartnerId);
+            RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF,"%s PartnerID = %s get_PartnerId_From_Script returned %d \n", __FUNCTION__,newPartnerId.c_str(), ret);
+            if(ret == OK && newPartnerId.length() > 0)
+            {
+                string storedPartnerId = xbsInstance->getRawValue(TR181_PARTNER_ID_KEY);
+                if (newPartnerId.compare(storedPartnerId) != 0)
+                {
+                    RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF,"%s partnerId has changed\n", __FUNCTION__);
+                    mtx.lock();
+                    xbsInstance->setRawValue(TR181_PARTNER_ID_KEY, newPartnerId.c_str(), HOSTIF_SRC_DEFAULT);
+                    xbsInstance->loadFromJson();
+                    mtx.unlock();
+
+                    // if BSP_COMPLETE exist it means there is a change in partnerID. Create /tmp/authservice_parodus_restart to restart parodus.service
+                    if (fileExists(BSP_COMPLETE)) {
+                        // Create a new file "/tmp/authservice_parodus_restart"
+                        createFile(AUTH_SERVICE_PARODUS_RESTART);
+                        RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF,"BSP_COMPLETE exists. Created /tmp/authservice_parodus_restart.\n");
+                    } else {
+                        // If BSP_COMPLETE doesn't exist, create it so parodus.service can start.
+                        createBspCompleteFiles();
+                        RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF,"BSP_COMPLETE did not exist. Created BSP_COMPLETE.\n");
+                    }
+                }
+            }
+            else
+            {
+                RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "%s: partnerId not found. Continue monitoring for modifications...\n", __FUNCTION__);
+            }
+        }
+    }
+
+    close(inotifyFd);
 }
 
 void XBSStore::resetCacheAndStore()
@@ -200,7 +355,8 @@ bool XBSStore::loadFromJson()
 {
     RDK_LOG (RDK_LOG_TRACE1, LOG_TR69HOSTIF, "Entering %s \n", __FUNCTION__);
 
-    string partnerId = getRawValue(TR181_PARTNER_ID_KEY);
+    string partnerId = "";
+    hostIf_DeviceInfo::get_PartnerId_From_Script(partnerId);
 
     if (partnerId.length() == 0)
     {
@@ -330,6 +486,7 @@ bool XBSStore::loadFromJson()
     else
         RDK_LOG(RDK_LOG_ERROR, LOG_TR69HOSTIF,"partnerConfig->type not of object type...");
     cJSON_Delete(json);
+
     return true;
 }
 
@@ -657,3 +814,5 @@ void XBSStore::stop()
     m_stopped = true;
     cv.notify_one();
 }
+
+
