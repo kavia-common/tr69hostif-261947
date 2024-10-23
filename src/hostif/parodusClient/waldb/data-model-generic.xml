@@ -1944,6 +1944,13 @@
           <unsignedInt/>
         </syntax>
       </parameter>
-    </object> 
+    </object>
+    <object base="Device.DeviceInfo.MigrationPreparer." access="readOnly" minEntries="0" maxEntries="1">
+      <parameter base="MigrationReady" access="readOnly" notification="0" maxNotification="2" >
+        <syntax>
+          <string/>
+        </syntax>
+      </parameter>
+    </object>
   </model>
 </dm:document>
