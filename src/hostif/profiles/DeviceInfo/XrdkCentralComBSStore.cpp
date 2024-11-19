@@ -487,6 +487,10 @@ bool XBSStore::loadFromJson()
         RDK_LOG(RDK_LOG_ERROR, LOG_TR69HOSTIF,"partnerConfig->type not of object type...");
     cJSON_Delete(json);
 
+    if (partnerId != "default_boot")
+    {
+        hostIf_DeviceInfo::sendDeviceMgtNotification("firmware", "initial");
+    }
     return true;
 }
 

@@ -310,6 +310,8 @@ public:
 
     static void send_DeviceManageableNotification();
 
+    static int sendDeviceMgtNotification(const char* source, const char* type);
+
     GHashTable* getNotifyHash();
 
 //    void runSystemMgmtTimePathMonitor();

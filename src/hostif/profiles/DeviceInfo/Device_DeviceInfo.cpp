@@ -3438,6 +3438,48 @@ int hostIf_DeviceInfo::set_xRDKCentralComApparmorBlocklist(HOSTIF_MsgData_t *stM
     return ret;
 }
 
+int hostIf_DeviceInfo::sendDeviceMgtNotification(const char* source, const char* type)
+{
+    int ret = NOK;
+    errno_t rc = -1;
+    IARM_BUS_SYSMGR_DeviceMgtUpdateInfo_Param_t DeviceMgtData;
+
+    rc=strcpy_s(DeviceMgtData.source, sizeof(DeviceMgtData.source), source);
+    if(rc!=EOK)
+    {
+        ERR_CHK(rc);
+    }
+    rc=strcpy_s(DeviceMgtData.type, sizeof(DeviceMgtData.type), type);
+    if(rc!=EOK)
+    {
+        ERR_CHK(rc);
+    }
+    DeviceMgtData.status = true;
+    RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Broadcasting IARM event %s %d for Device Management Update with %s %s %d\n",__FUNCTION__, IARM_BUS_SYSMGR_NAME, IARM_BUS_SYSMGR_EVENT_DEVICE_UPDATE_RECEIVED, DeviceMgtData.source, DeviceMgtData.type, DeviceMgtData.status);
+    if (IARM_Bus_BroadcastEvent(IARM_BUS_SYSMGR_NAME, (IARM_EventId_t) IARM_BUS_SYSMGR_EVENT_DEVICE_UPDATE_RECEIVED, (void *)&DeviceMgtData, sizeof(DeviceMgtData)) == IARM_RESULT_SUCCESS)
+    {
+        RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] onDeviceMgtUpdateReceived IARM event broadcast successfull for source: %s\n",__FUNCTION__, DeviceMgtData.source);
+        ofstream deviceUpdatefile(RFC_DEVICE_UPDATE_FILE);
+        if (!deviceUpdatefile.is_open()) {
+            RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] ERROR: Could not create or open the %s file!\n",__FUNCTION__, RFC_DEVICE_UPDATE_FILE);
+            ret = NOK;
+        } else {
+            RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] Create and update Device Management Notification file:%s\n", __FUNCTION__, RFC_DEVICE_UPDATE_FILE);
+            deviceUpdatefile << "source=" << DeviceMgtData.source << std::endl;
+            deviceUpdatefile << "type=" << DeviceMgtData.type << std::endl;
+            deviceUpdatefile.close();
+            RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] Device Management Notification file updated\n", __FUNCTION__);
+            ret = OK;
+        }
+    }
+    else
+    {
+        RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] ERROR: onDeviceMgtUpdateReceived IARM event %s %d broadcast failed!!\n",__FUNCTION__, IARM_BUS_SYSMGR_NAME, IARM_BUS_SYSMGR_EVENT_DEVICE_UPDATE_RECEIVED);
+        ret = NOK;
+    }
+    return ret;
+}
+
 int hostIf_DeviceInfo::set_xRDKCentralComRFC(HOSTIF_MsgData_t * stMsgData)
 {
     int ret = NOK;
@@ -3457,40 +3499,6 @@ int hostIf_DeviceInfo::set_xRDKCentralComRFC(HOSTIF_MsgData_t * stMsgData)
                 RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Calling clearAll in New RFC Store I/O\n",__FUNCTION__);
                 m_rfcStore->clearAll();
                 stMsgData->faultCode = fcNoFault;
-                RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] RFC processing and update of response completed \n",__FUNCTION__);
-                rc=strcpy_s(DeviceMgtData.source, sizeof(DeviceMgtData.source), "rfc");
-                if(rc!=EOK)
-                {
-                    ERR_CHK(rc);
-                }
-                rc=strcpy_s(DeviceMgtData.type, sizeof(DeviceMgtData.type), "initial");
-                if(rc!=EOK)
-                {
-                    ERR_CHK(rc);
-                }
-                DeviceMgtData.status = true;
-                RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Broadcasting IARM event %s %d for Device Management Update with %s %s %d\n",__FUNCTION__, IARM_BUS_SYSMGR_NAME, IARM_BUS_SYSMGR_EVENT_DEVICE_UPDATE_RECEIVED, DeviceMgtData.source, DeviceMgtData.type, DeviceMgtData.status);
-                if (IARM_Bus_BroadcastEvent(IARM_BUS_SYSMGR_NAME, (IARM_EventId_t) IARM_BUS_SYSMGR_EVENT_DEVICE_UPDATE_RECEIVED, (void *)&DeviceMgtData, sizeof(DeviceMgtData)) == IARM_RESULT_SUCCESS)
-                {
-                    RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] onDeviceMgtUpdateReceived IARM event broadcast successfull\n",__FUNCTION__);
-                    ofstream deviceUpdatefile(RFC_DEVICE_UPDATE_FILE);
-                    if (!deviceUpdatefile.is_open()) {
-                        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] ERROR: Could not create or open the %s file!\n",__FUNCTION__, RFC_DEVICE_UPDATE_FILE);
-                        ret = NOK;
-                    } else {
-                        RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] Create and update Device Management Notification file:%s\n", __FUNCTION__, RFC_DEVICE_UPDATE_FILE);
-                        deviceUpdatefile << "source=" << DeviceMgtData.source << std::endl;
-                        deviceUpdatefile << "type=" << DeviceMgtData.type << std::endl;
-                        deviceUpdatefile.close();
-                        RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] Device Management Notification file updated\n", __FUNCTION__, RFC_DEVICE_UPDATE_FILE);
-                        ret = OK;
-                    }
-                }
-                else
-                {
-                    RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] ERROR: onDeviceMgtUpdateReceived IARM event %s %d broadcast failed!!\n",__FUNCTION__, IARM_BUS_SYSMGR_NAME, IARM_BUS_SYSMGR_EVENT_DEVICE_UPDATE_RECEIVED);
-                    ret = NOK;
-                }
             }
             else
             {
@@ -3519,6 +3527,7 @@ int hostIf_DeviceInfo::set_xRDKCentralComRFC(HOSTIF_MsgData_t * stMsgData)
                 m_rfcStore->reloadCache();
                 ret = OK;
                 stMsgData->faultCode = fcNoFault;
+                sendDeviceMgtNotification("rfc", "initial");
             }
             else
             {
