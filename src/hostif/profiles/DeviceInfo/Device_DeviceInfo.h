@@ -188,6 +188,10 @@
 #define RDK_REMOTE_DEBUGGER_WEBCFGDATA                  "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.RDKRemoteDebugger.WebCfgData"
 #endif
 
+/* Profile: X_RDKCENTRAL-COM_RFC.Feature.RebootStop */
+#define RDK_REBOOTSTOP_ENABLE                      "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.RebootStop.Enable"
+
+
 #define APPARMOR_BLOCKLIST_PROCESS                      "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.NonRootSupport.ApparmorBlocklist"
 /**
  * @brief This class provides the interface for getting device information.
@@ -1183,6 +1187,21 @@ public:
     int set_Device_DeviceInfo_X_RDKCENTRAL_COM_RDKRemoteDebuggerIssueType(HOSTIF_MsgData_t *);
     int set_Device_DeviceInfo_X_RDKCENTRAL_COM_RDKRemoteDebuggerWebCfgData(HOSTIF_MsgData_t *);
 #endif
+
+    /*
+      * @brief set_Device_DeviceInfo_X_RDKCENTRAL_COM_RebootStopEnable
+      *
+      * This method is to get the value when to invoke reboot stop.
+      * with following TR-069 definition:
+      *   Parameter Name: Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.RebootStop.Enable
+      *   Data type: Boolean - Arguments Enable/Disable
+      *
+      * @retval OK if it is successful.
+      * @retval NOK if operation fails.
+      */
+
+    int set_Device_DeviceInfo_X_RDKCENTRAL_COM_RebootStopEnable(HOSTIF_MsgData_t *);
+
     /*
       * @brief get_Device_DeviceInfo_X_RDKCENTRAL_COM_Syndication_PartnerId
       *

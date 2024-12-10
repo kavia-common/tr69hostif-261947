@@ -3768,6 +3768,10 @@ int hostIf_DeviceInfo::set_xRDKCentralComRFC(HOSTIF_MsgData_t * stMsgData)
         ret = set_Device_DeviceInfo_X_RDKCENTRAL_COM_RDKRemoteDebuggerWebCfgData(stMsgData);
     }
 #endif
+    else if (strcasecmp(stMsgData->paramName,RDK_REBOOTSTOP_ENABLE) == 0)
+    {
+        ret = set_Device_DeviceInfo_X_RDKCENTRAL_COM_RebootStopEnable(stMsgData);
+    }
 #ifdef ENABLE_LLAMA_PLATCO
     else if (!strcasecmp(stMsgData->paramName, "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.VideoTelemetry.FrequncyMinutes"))
     {
@@ -4147,6 +4151,66 @@ int hostIf_DeviceInfo::set_Device_DeviceInfo_X_RDKCENTRAL_COM_RDKRemoteDebuggerW
     return retVal;
 }
 #endif
+
+int hostIf_DeviceInfo::set_Device_DeviceInfo_X_RDKCENTRAL_COM_RebootStopEnable(HOSTIF_MsgData_t *stMsgData)
+{
+    int ret = NOK;
+    bool isenabled = false;
+    LOG_ENTRY_EXIT;
+
+    if(stMsgData->paramtype == hostIf_BooleanType)
+    {
+        isenabled = get_boolean(stMsgData->paramValue);
+        if (isenabled) {
+            RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s:%d] Reboot Stop is enabled due to Cyclic reboot detection...\n",  __FUNCTION__, __LINE__);
+        } else {
+            RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s:%d] Reboot Stop is disabled as no reboot loop found on device!!!\n",  __FUNCTION__, __LINE__);
+        }
+        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%d] Successfully set \"%s\" to \"%d\". \n", __FUNCTION__, __LINE__, stMsgData->paramName, isenabled);
+
+        rbusError_t rc = RBUS_ERROR_BUS_ERROR;
+        rbusValue_t value, byVal;
+        rbusObject_t data;
+        rbusEvent_t event = {0};
+
+        rbusValue_Init(&value);
+        rbusValue_Init(&byVal);
+        rbusValue_SetBoolean(value, isenabled);
+        rbusValue_SetString(byVal, "tr69hostif");
+
+	rbusObject_Init(&data, NULL);
+        rbusObject_SetValue(data, "value", value);
+        rbusObject_SetValue(data, "by", byVal);
+
+        event.name = RDK_REBOOTSTOP_ENABLE;
+        event.data = data;
+        event.type = RBUS_EVENT_VALUE_CHANGED;
+
+        rc = rbusEvent_Publish(rbusHandle, &event);
+        if ((rc != RBUS_ERROR_SUCCESS) && (rc != RBUS_ERROR_NOSUBSCRIBERS))
+        {
+            RDK_LOG(RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s:%d]: RBUS Publish event failed for %s with return : %d !!! \n ", __FUNCTION__, __LINE__, RDK_REBOOTSTOP_ENABLE, rbusError_ToString(rc));
+            ret = NOK;
+        }
+        else
+        {
+            RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF, "[%s:%d]: RBUS Publish event success for %s !!! \n ", __FUNCTION__, __LINE__, RDK_REBOOTSTOP_ENABLE);
+            ret = OK;
+        }
+
+        rbusValue_Release(value);
+        rbusValue_Release(byVal);
+        rbusObject_Release(data);
+    }
+    else
+    {
+        RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s:%d] Failed due to wrong data type for %s, please use boolean(0/1) to set.\n", __FUNCTION__, __LINE__, stMsgData->paramName);
+        stMsgData->faultCode = fcInvalidParameterType;
+        ret=NOK;
+    }
+
+    return ret;
+}
 
 int hostIf_DeviceInfo::set_xRDKCentralComRFCAutoRebootEnable(HOSTIF_MsgData_t *stMsgData)
 {
