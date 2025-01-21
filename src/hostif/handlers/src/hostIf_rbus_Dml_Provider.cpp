@@ -63,6 +63,7 @@ static const char *EXCLUDE_PARAMLIST[] = { "Device.X_RDKCENTRAL-COM_T2.ReportPro
 #define EXCLUDE_LIST_SIZE (sizeof((EXCLUDE_PARAMLIST))/sizeof((EXCLUDE_PARAMLIST)[0]))
 
 rbusError_t TR_Dml_GetHandler(rbusHandle_t handle, rbusProperty_t property, rbusGetHandlerOptions_t* opts);
+rbusError_t TR_Dml_EventSubHandler(rbusHandle_t handle, rbusEventSubAction_t action, const char* eventName, rbusFilter_t filter, int32_t interval, bool* autoPublish);
 rbusHandle_t rbusHandle = NULL;
 
 static bool isInExclusionList(const char* param) {
@@ -268,6 +269,35 @@ rbusError_t TR_Dml_GetHandler(rbusHandle_t handle, rbusProperty_t inProperty, rb
     }
 
     rbusValue_Release(value);
+    return rc;
+}
+
+rbusError_t TR_Dml_EventSubHandler(rbusHandle_t handle, rbusEventSubAction_t action, const char* eventName, rbusFilter_t filter, int32_t interval, bool* autoPublish)
+{
+    LOG_ENTRY_EXIT;
+    (void)handle;
+    (void)filter;
+    (void)autoPublish;
+    (void)interval;
+    rbusError_t rc = RBUS_ERROR_SUCCESS;
+
+    *autoPublish = true;
+
+    if(!strcmp("Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.RDKRemoteDebugger.IssueType", eventName))
+    {
+        RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "[%s][rbusdml] Disable Autopublish for action=%s eventName=%s", action == RBUS_EVENT_ACTION_SUBSCRIBE ? "subscribe" : "unsubscribe", __FUNCTION__, eventName);
+        *autoPublish = false;
+    }
+    else if(!strcmp("Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.RDKRemoteDebugger.WebCfgData", eventName))
+    {
+        RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "[%s][rbusdml] Disable Autopublish for action=%s eventName=%s", action == RBUS_EVENT_ACTION_SUBSCRIBE ? "subscribe" : "unsubscribe", __FUNCTION__, eventName);
+        *autoPublish = false;
+    }
+    else
+    {
+        RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF, "[%s][rbusdml]: Autopublish enabled by default for all DM!\n", __FUNCTION__);
+    }
+    
     return rc;
 }
 
@@ -518,6 +548,8 @@ void init_rbus_dml_provider()
                                     dataElements[rbus_param_counter].cbTable.setHandler = TR_Dml_SetHandler;
                                 else
                                     RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF, "[%s][rbusdml] set not allowed by DM..! \n ", __FUNCTION__);
+                                RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF, "[%s][rbusdml] using event sub Handler for DM..! \n ", __FUNCTION__);
+                                dataElements[rbus_param_counter].cbTable.eventSubHandler = TR_Dml_EventSubHandler;
                             }
                             rbus_param_counter++ ;
                         }
