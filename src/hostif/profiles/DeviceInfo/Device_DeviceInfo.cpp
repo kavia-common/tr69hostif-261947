@@ -3702,7 +3702,7 @@ int hostIf_DeviceInfo::sendDeviceMgtNotification(const char* source, const char*
             RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] ERROR: Could not create or open the %s file!\n",__FUNCTION__, RFC_DEVICE_UPDATE_FILE);
             ret = NOK;
         } else {
-            RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] Create and update Device Management Notification file:%s\n", __FUNCTION__, RFC_DEVICE_UPDATE_FILE);
+            RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] Create and update Device Management Notification file: \n", __FUNCTION__);
             deviceUpdatefile << "source=" << DeviceMgtData.source << std::endl;
             deviceUpdatefile << "type=" << DeviceMgtData.type << std::endl;
             deviceUpdatefile.close();
