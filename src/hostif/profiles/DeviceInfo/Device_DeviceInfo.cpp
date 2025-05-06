@@ -5434,11 +5434,11 @@ int hostIf_DeviceInfo::set_xRDKDownloadManager_InstallPackage(HOSTIF_MsgData_t *
         return NOK;
     }
 
-    RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF, "[%s] Executing command - sh %s %s & \n", __FUNCTION__ , rdm_comm, stMsgData->paramValue);
-
 #ifdef YOCTO_BUILD
-    ret = v_secure_system("sh %s %s &", rdm_comm, stMsgData->paramValue);
+    RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF, "[%s] Executing command - rdm -v %s & \n", __FUNCTION__ , stMsgData->paramValue);
+    ret = v_secure_system("rdm -v \"%s\" & >> /opt/logs/rdm_status.log 2>&1", stMsgData->paramValue);
 #else
+    RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF, "[%s] Executing command - sh %s %s & \n", __FUNCTION__ , rdm_comm, stMsgData->paramValue);
     install_cmd = (char *) calloc(strlen(rdm_comm) + strlen(stMsgData->paramValue) + 10, sizeof(char));
     sprintf(install_cmd, "sh %s \"%s\" &", rdm_comm, stMsgData->paramValue);
     ret = system(install_cmd);
